@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GS Hairdresser · Barbería y peluquería en Piantini, Santo Domingo</title>
+<meta name="description" content="Barbería y peluquería en Piantini. Cortes, barba, uñas y tratamientos con 5.0 en más de 1,800 reseñas. Reserva en línea o escríbenos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1426; --navy2:#111d36; --navy3:#17264a; --gold:#d4ad5e; --gold2:#f0d28e;
+  --ink:#eef1f7; --mute:#a9b3c7; --line:rgba(212,173,94,.22);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-top:30px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:auto}
+.muestra{position:fixed;top:0;left:0;right:0;height:30px;z-index:80;background:#ffd84d;color:#111;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--sans)}
+
+/* nav */
+.nav{position:fixed;top:30px;left:0;right:0;z-index:70;transition:.35s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav.solid{background:rgba(11,20,38,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 19px/1 var(--serif);color:var(--gold);letter-spacing:1px}
+.logo b{font:600 15px/1.1 var(--sans);letter-spacing:4px;text-transform:uppercase}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600}
+.links{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--mute)}
+.links a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:700 14px/1 var(--sans);letter-spacing:.4px;transition:.25s;cursor:pointer;border:0}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407;box-shadow:0 10px 30px -10px rgba(212,173,94,.7)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(212,173,94,.9)}
+.btn-line{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,960px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(gs-local2.jpg) center/cover;transform:scale(1.08);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,38,.8) 0%,rgba(11,20,38,.35) 60%,rgba(11,20,38,.1) 100%),linear-gradient(180deg,rgba(11,20,38,.5) 0%,rgba(11,20,38,.2) 35%,rgba(11,20,38,.9) 82%,var(--navy) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 clamp(40px,9vh,90px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:4px;text-transform:uppercase;color:var(--gold2)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font:600 clamp(46px,8vw,104px)/.95 var(--serif);margin:22px 0 22px;max-width:900px;letter-spacing:-.5px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#d5dbe8;max-width:560px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.rating{display:flex;align-items:center;gap:18px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+.stars{color:var(--gold2);letter-spacing:3px;font-size:18px}
+.rating strong{font:700 34px/1 var(--serif)}
+.rating span{color:var(--mute);font-size:14px}
+.rating .sep{width:1px;height:34px;background:rgba(255,255,255,.18)}
+
+/* secciones */
+section{padding:120px 0;position:relative}
+.head{max-width:640px;margin-bottom:58px}
+.head h2{font:600 clamp(36px,5vw,60px)/1.02 var(--serif);margin-top:16px}
+.head h2 em{color:var(--gold2)}
+.head p{color:var(--mute);margin-top:16px}
+.hex{position:absolute;inset:0;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23d4ad5e' stroke-width='1.2'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23d4ad5e' stroke-width='1.2'/%3E%3C/svg%3E")}
+
+/* experiencia */
+.exp{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.exp .pics{position:relative}
+.exp .pics .a{border-radius:20px;overflow:hidden;aspect-ratio:3/4;width:78%}
+.exp .pics .b{position:absolute;right:0;bottom:-40px;width:52%;border-radius:18px;overflow:hidden;border:6px solid var(--navy);aspect-ratio:16/11}
+.exp .pics img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:58%;top:30px;background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:18px 22px;text-align:center;box-shadow:0 20px 50px -20px #000}
+.badge strong{display:block;font:700 40px/1 var(--serif);color:var(--gold2)}
+.badge span{font-size:12px;color:var(--mute);letter-spacing:1px}
+.feats{display:grid;gap:22px;margin-top:34px}
+.feat{display:flex;gap:18px}
+.feat i{flex:none;width:46px;height:46px;border-radius:12px;background:rgba(212,173,94,.1);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font-style:normal;font-size:20px}
+.feat b{display:block;font-weight:700;margin-bottom:2px}
+.feat p{color:var(--mute);font-size:15px}
+
+/* servicios */
+.serv{background:var(--navy2)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font:600 13px/1 var(--sans);background:none;cursor:pointer;transition:.2s}
+.tab.on,.tab:hover{background:var(--gold);color:#1a1407;border-color:var(--gold)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 70px}
+.item{display:flex;align-items:baseline;gap:14px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.item .n{font:600 24px/1.2 var(--serif)}
+.item .d{display:block;font:500 13px/1.4 var(--sans);color:var(--mute);margin-top:4px}
+.item .dots{flex:1;border-bottom:1px dotted rgba(212,173,94,.45);transform:translateY(-6px)}
+.item .p{font:700 15px/1 var(--sans);color:var(--gold2);white-space:nowrap}
+.item .p small{font-weight:500;color:var(--mute);font-size:11px;margin-right:4px}
+.item.hide{display:none}
+.nota{margin-top:30px;color:var(--mute);font-size:13px}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:14px}
+.gal figure{position:relative;overflow:hidden;border-radius:16px;cursor:zoom-in}
+.gal figure.t{grid-row:span 2}
+.gal figure.w{grid-column:span 2}
+.gal figure.full{grid-column:1/-1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(11,20,38,.9));font:600 13px/1 var(--sans);letter-spacing:1px;opacity:0;transition:.3s}
+.gal figure:hover figcaption{opacity:1}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(5,9,18,.94);display:none;place-items:center;padding:30px}
+.lb.on{display:grid}
+.lb img{max-height:88vh;border-radius:14px}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.m{text-align:center;padding:26px 10px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:.3s}
+.m:hover{border-color:var(--line);transform:translateY(-4px)}
+.m .av{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 var(--serif);color:var(--gold2);background:radial-gradient(circle at 30% 30%,#22365f,var(--navy3));border:1px solid var(--line)}
+.m b{display:block;font-weight:700}
+.m span{font-size:12px;color:var(--mute)}
+
+/* reseñas */
+.revs{background:var(--navy2);overflow:hidden}
+.big{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center}
+.score{text-align:center;padding:40px 50px;border:1px solid var(--line);border-radius:24px;background:var(--navy)}
+.score strong{font:700 92px/1 var(--serif);color:var(--gold2)}
+.score .stars{font-size:22px;margin:8px 0}
+.score span{color:var(--mute);font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:26px}
+.card.feat2{grid-column:span 2}
+.card q{display:block;font:500 19px/1.5 var(--serif);font-style:italic;color:#e3e8f2;quotes:"“" "”"}
+.card .who{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:var(--mute)}
+.card .who b{color:var(--ink)}
+.card .ini{width:36px;height:36px;border-radius:50%;background:var(--navy3);display:grid;place-items:center;font-weight:700;color:var(--gold2);font-size:13px}
+.fuente{margin-top:22px;font-size:12px;color:var(--mute)}
+
+/* visita */
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:stretch}
+.box{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:38px}
+.box h3{font:600 30px/1.1 var(--serif);margin-bottom:22px}
+.hrs{display:grid;gap:12px}
+.hrs div{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px}
+.hrs div span:last-child{color:var(--gold2);font-weight:600}
+.hrs .hoy{color:var(--gold2)}
+.addr{margin-top:26px;color:var(--mute);font-size:15px}
+.addr b{color:var(--ink);display:block;font-size:16px}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:420px}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) invert(.92) hue-rotate(180deg) contrast(.9)}
+
+/* cta final */
+.final{text-align:center;padding:130px 0;background:linear-gradient(rgba(11,20,38,.8),rgba(11,20,38,.92)),url(gs-local1.jpg) center/cover fixed}
+.final h2{font:600 clamp(40px,6vw,78px)/1 var(--serif);margin:18px auto 20px;max-width:820px}
+.final p{color:#cfd6e4;max-width:520px;margin:0 auto 36px}
+.final .ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer{padding:40px 0 110px;border-top:1px solid rgba(255,255,255,.07);color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--gold2)}
+
+/* barra movil */
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .exp,.big,.visit{grid-template-columns:1fr;gap:60px}
+  .menu{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .team{grid-template-columns:repeat(4,1fr)}
+  .cards{grid-template-columns:1fr}.card.feat2{grid-column:auto}
+}
+@media (max-width:640px){
+  section{padding:84px 0}
+  .nav .btn{display:none}
+  .hero .ctas{flex-direction:column}
+  .hero .ctas .btn{justify-content:center;padding:17px}
+  .rating .sep{display:none}
+  .team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:-4vw;padding-right:4vw}
+  .team .m{flex:0 0 42%;scroll-snap-align:start}
+  .gal{grid-auto-rows:190px}
+  .gal figure.t,.gal figure.w{grid-column:span 2;grid-row:span 2}
+.gal figure.full{grid-column:1/-1}
+  .exp .pics .a{width:86%}
+  .badge{left:auto;right:0;top:10px}
+  .final{background-attachment:scroll}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:75;gap:10px}
+  .mbar a{flex:1;justify-content:center;padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="muestra">Página de muestra · Pueblito Enterprises</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><span class="mark">GS</span><span><b>Hairdresser</b><small>Piantini · Santo Domingo</small></span></a>
+    <nav class="links">
+      <a href="#experiencia">Experiencia</a><a href="#servicios">Servicios</a><a href="#galeria">Trabajos</a><a href="#equipo">Equipo</a><a href="#visita">Visítanos</a>
+    </nav>
+    <a class="btn btn-gold" href="https://www.fresha.com/es/a/gs-hairdresser-santo-domingo-avenida-roberto-pastoriza-356-samxnzkp" target="_blank" rel="noopener">Reservar cita</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="eyebrow">Barbería y peluquería · Piantini</span>
+    <h1>El corte que te <em>define</em>, con el detalle que mereces.</h1>
+    <p class="lead">Cortes, barba, uñas y tratamientos en un espacio para toda la familia. Barberos que escuchan lo que buscas y cuidan cada detalle.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://www.fresha.com/es/a/gs-hairdresser-santo-domingo-avenida-roberto-pastoriza-356-samxnzkp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Reservar en línea</a>
+      <a class="btn btn-line" href="https://wa.me/18299694312?text=Hola%20GS%2C%20quisiera%20una%20cita" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a>
+    </div>
+    <div class="rating">
+      <div><strong>5.0</strong> <span class="stars">★★★★★</span><br><span>calificación en Fresha</span></div>
+      <div class="sep"></div>
+      <div><strong>1,888</strong><br><span>reseñas de clientes</span></div>
+      <div class="sep"></div>
+      <div><strong>7 días</strong><br><span>abiertos a la semana</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="hex"></div>
+  <div class="wrap exp">
+    <div class="pics rv">
+      <div class="a"><img src="gs-servicio.jpg" alt="Cliente recibiendo café durante su servicio en GS Hairdresser" loading="lazy"></div>
+      <div class="b"><img src="gs-local3.jpg" alt="Área de uñas de GS Hairdresser" loading="lazy"></div>
+      <div class="badge"><strong>5.0</strong><span>★ 1,888 reseñas</span></div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">La experiencia GS</span>
+      <div class="head" style="margin-bottom:0"><h2>Más que un corte, <em>una visita</em> que disfrutas.</h2>
+      <p>Desde que llegas te atendemos con calma: un café mientras esperas, lavado de cabello y limpieza de cara, y un acabado limpio y bien definido.</p></div>
+      <div class="feats">
+        <div class="feat"><i>✂</i><div><b>Barberos de confianza</b><p>Detallistas con cada corte, desvanecido y perfilado de barba.</p></div></div>
+        <div class="feat"><i>☕</i><div><b>Atención cercana</b><p>Puntualidad con tu cita y un trato que te hace sentir en casa.</p></div></div>
+        <div class="feat"><i>✦</i><div><b>Para toda la familia</b><p>Cortes de niños, uñas y tratamientos capilares en el mismo lugar.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="servicios">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Servicios</span><h2>Nuestro <em>menú</em></h2><p>Precios de referencia en pesos dominicanos. Elige tu servicio y reserva tu hora en segundos.</p></div>
+    <div class="tabs rv">
+      <button class="tab on" data-f="all">Todo</button><button class="tab" data-f="corte">Cortes y barba</button><button class="tab" data-f="unas">Uñas</button><button class="tab" data-f="trat">Tratamientos</button>
+    </div>
+    <div class="menu rv">
+      <div class="item" data-c="corte"><div><span class="n">Corte y barba</span><span class="d">1 hora · perfilado y acabado completo</span></div><span class="dots"></span><span class="p"><small>desde</small>RD$1,080</span></div>
+      <div class="item" data-c="corte"><div><span class="n">Corte normal</span><span class="d">45 min · tu estilo, bien definido</span></div><span class="dots"></span><span class="p"><small>desde</small>RD$900</span></div>
+      <div class="item" data-c="corte"><div><span class="n">Corte de niños</span><span class="d">40 min · desvanecido</span></div><span class="dots"></span><span class="p"><small>desde</small>RD$900</span></div>
+      <div class="item" data-c="corte"><div><span class="n">Corte y barba destacado</span><span class="d">45 min · servicio destacado de la casa</span></div><span class="dots"></span><span class="p">RD$1,500</span></div>
+      <div class="item" data-c="unas"><div><span class="n">Manicure en gel</span><span class="d">1 hora · acabado duradero</span></div><span class="dots"></span><span class="p"><small>desde</small>RD$900</span></div>
+      <div class="item" data-c="unas"><div><span class="n">Manicure normal</span><span class="d">1 hora · cutícula y esmalte</span></div><span class="dots"></span><span class="p"><small>desde</small>RD$630</span></div>
+      <div class="item" data-c="trat"><div><span class="n">Tratamientos profundos</span><span class="d">Hidratación y reparación del cabello</span></div><span class="dots"></span><span class="p">Consultar</span></div>
+      <div class="item" data-c="trat"><div><span class="n">Ampollas capilares</span><span class="d">Tratamiento según tu tipo de cabello</span></div><span class="dots"></span><span class="p">Consultar</span></div>
+    </div>
+    <p class="nota">Precios tomados de su página de reservas; pueden variar según el largo del cabello y el profesional.</p>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Trabajos reales</span><h2>Cortes que <em>hablan</em> por nosotros</h2></div>
+    <div class="gal rv">
+      <figure class="t"><img src="gs-corte1.jpg" alt="Corte con desvanecido y peinado hacia atrás" loading="lazy"><figcaption>Desvanecido clásico</figcaption></figure>
+      <figure class="w"><img src="gs-local2.jpg" alt="Interior de GS Hairdresser con techo de luces hexagonales" loading="lazy"><figcaption>Nuestro espacio</figcaption></figure>
+      <figure class="t"><img src="gs-corte4.jpg" alt="Corte con raya y barba perfilada" loading="lazy"><figcaption>Corte y barba</figcaption></figure>
+      <figure><img src="gs-corte2.jpg" alt="Corte con volumen y barba" loading="lazy" style="object-position:center 30%"><figcaption>Volumen y barba</figcaption></figure>
+      <figure><img src="gs-corte3.jpg" alt="Corte con raya marcada" loading="lazy" style="object-position:center 35%"><figcaption>Raya marcada</figcaption></figure>
+      <figure class="full"><img src="gs-local1.jpg" alt="Sillas de barbero de GS Hairdresser" loading="lazy"><figcaption>Sillas de barbero</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">El equipo</span><h2>Manos <em>expertas</em></h2></div>
+    <div class="team rv">
+      <div class="m"><div class="av">G</div><b>Geovanny</b><span>Fundador</span></div>
+      <div class="m"><div class="av">E</div><b>Edwin</b><span>Peluquero</span></div>
+      <div class="m"><div class="av">A</div><b>Adriel</b><span>Peluquero</span></div>
+      <div class="m"><div class="av">M</div><b>Miguel</b><span>Peluquero</span></div>
+      <div class="m"><div class="av">A</div><b>Agustín</b><span>Peluquero</span></div>
+      <div class="m"><div class="av">E</div><b>Estarlin</b><span>Peluquero</span></div>
+      <div class="m"><div class="av">Y</div><b>Yulissa</b><span>Técnica de uñas</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="revs" id="resenas">
+  <div class="hex"></div>
+  <div class="wrap big">
+    <div class="score rv"><strong>5.0</strong><div class="stars">★★★★★</div><span>1,888 reseñas en Fresha</span></div>
+    <div>
+      <div class="cards rv">
+        <div class="card feat2"><q>¡Excelente experiencia! Fue mi primera vez y quedé muy contento. Edwin me hizo un skin fade perfecto, súper limpio y bien definido. El local es muy bonito y el servicio es de primera. ¡Sin duda volveré!</q><div class="who"><span class="ini">JJ</span><span><b>John J.</b> · Corte y barba</span></div></div>
+        <div class="card"><q>Edwin es excelente en lo que hace, detallista con lo que propone, un barbero de confianza.</q><div class="who"><span class="ini">FL</span><span><b>Francisco L.</b> · Corte y barba</span></div></div>
+        <div class="card"><q>Excelente profesional.</q><div class="who"><span class="ini">JH</span><span><b>Joaquín H.</b> · Corte normal</span></div></div>
+      </div>
+      <p class="fuente">Reseñas reales de clientes, tomadas de su perfil en Fresha.</p>
+    </div>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Visítanos</span><h2>Te esperamos en <em>Piantini</em></h2></div>
+    <div class="visit">
+      <div class="box rv">
+        <h3>Horario</h3>
+        <div class="hrs" id="hrs">
+          <div data-d="1"><span>Lunes</span><span>9:00 am – 9:00 pm</span></div>
+          <div data-d="2"><span>Martes</span><span>9:00 am – 9:00 pm</span></div>
+          <div data-d="3"><span>Miércoles</span><span>9:00 am – 9:00 pm</span></div>
+          <div data-d="4"><span>Jueves</span><span>9:00 am – 9:00 pm</span></div>
+          <div data-d="5"><span>Viernes</span><span>9:00 am – 9:00 pm</span></div>
+          <div data-d="6"><span>Sábado</span><span>9:00 am – 9:00 pm</span></div>
+          <div data-d="0"><span>Domingo</span><span>10:00 am – 3:00 pm</span></div>
+        </div>
+        <p class="addr"><b>Av. Roberto Pastoriza 356</b>Piantini, Santo Domingo, Distrito Nacional</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <a class="btn btn-gold" href="https://maps.google.com/?q=GS+Hairdresser+Avenida+Roberto+Pastoriza+356+Santo+Domingo" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn-line" href="tel:+18299694312">Llamar</a>
+        </div>
+      </div>
+      <div class="map rv"><iframe loading="lazy" title="Mapa de GS Hairdresser" src="https://maps.google.com/maps?q=Avenida%20Roberto%20Pastoriza%20356%2C%20Piantini%2C%20Santo%20Domingo&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv">
+    <span class="eyebrow">Tu próxima cita</span>
+    <h2>Ven a ver por qué nos dan cinco estrellas.</h2>
+    <p>Reserva en línea en menos de un minuto o escríbenos por WhatsApp y te buscamos un espacio.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://www.fresha.com/es/a/gs-hairdresser-santo-domingo-avenida-roberto-pastoriza-356-samxnzkp" target="_blank" rel="noopener">Reservar en línea</a>
+      <a class="btn btn-line" href="https://wa.me/18299694312?text=Hola%20GS%2C%20quisiera%20una%20cita" target="_blank" rel="noopener">WhatsApp 829-969-4312</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© GS Hairdresser · Av. Roberto Pastoriza 356, Piantini · Instagram <a href="https://instagram.com/gshairdresser" target="_blank" rel="noopener">@gshairdresser</a></span>
+    <span>Página de muestra hecha por Pueblito Enterprises</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-gold" href="https://www.fresha.com/es/a/gs-hairdresser-santo-domingo-avenida-roberto-pastoriza-356-samxnzkp" target="_blank" rel="noopener">Reservar</a>
+  <a class="btn btn-line" style="background:var(--navy)" href="https://wa.me/18299694312" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  document.querySelectorAll('.item').forEach(i=>i.classList.toggle('hide',t.dataset.f!=='all'&&i.dataset.c!==t.dataset.f));
+});
+const hoy=document.querySelector(`#hrs [data-d="${new Date().getDay()}"]`); if(hoy) hoy.classList.add('hoy');
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gal figure').forEach(f=>f.onclick=()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+</script>
+</body>
+</html>
