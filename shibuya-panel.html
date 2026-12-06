@@ -114,11 +114,6 @@ body.dentro .toast{bottom:76px}body.dentro{padding-bottom:70px}
     <div class="box"><h2>Reservas</h2><p class="sub">Las nuevas se marcan en rosado. Toca "Llegó" cuando el cliente se siente. Si no llega a tiempo, la reserva se vence sola y la mesa queda libre.</p>
       <table><thead><tr><th>Hora</th><th>Cliente</th><th>Mesa</th><th>Estado</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
   </div>
-  <div class="cols2">
-    <div class="box"><h2>Equipo y turnos</h2><p class="sub">Cada reserva nueva le llega por WhatsApp a quien esté de turno en ese momento. Cambien los nombres, números, días y horas cuando quieran.</p>
-      <p class="solo-lectura">Solo el gerente puede cambiar el equipo y los turnos.</p><div id="equipo"></div><p class="turnoya" id="turnoya"></p><button class="bt" id="addp">+ Agregar persona</button></div>
-    <div class="box"><h2>Avisos enviados</h2><p class="sub">Así le llega el mensaje al celular de la persona de turno.</p><div class="wa" id="avisos"></div></div>
-  </div>
   <div class="box solo-ger" id="editar" style="margin-top:20px"><h2>Editar mi página</h2><p class="sub">Lo que cambies aquí se ve al momento en la página de los clientes. Sin programador.</p>
     <div class="ed">
       <label>Aviso destacado arriba de la página (déjalo vacío para quitarlo)<input id="ed-aviso" placeholder="Ej.: Este viernes, noche de omakase. ¡Reserva tu mesa!"></label>
@@ -127,7 +122,7 @@ body.dentro .toast{bottom:76px}body.dentro{padding-bottom:70px}
     </div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px"><button class="bt" id="ed-ok">Guardar cambios</button><a class="bt" style="background:transparent;border:1px solid var(--line);color:var(--ink);text-decoration:none" href="shibuya-premium.html#visita" target="_blank" rel="noopener" id="vermipag">Ver mi página</a><span id="ed-msg" style="color:#4ccf8f;font-size:13px"></span></div>
   </div>
-  <p class="foot">Demostración: en esta muestra el panel lee las reservas hechas desde la página en este mismo dispositivo. En la versión final cada reserva llega por internet en segundos, desde el celular de cualquier cliente, y también avisa por WhatsApp o correo. Si el restaurante ya usa un sistema (OpenTable, su caja/POS), la reserva se envía directo a ese sistema.
+  <p class="foot">Demostración: en esta muestra el panel lee las reservas hechas desde la página en este mismo dispositivo. En la versión final cada reserva llega por internet en segundos, desde el celular de cualquier cliente, y suena en esta pantalla. Si el restaurante ya usa un sistema (OpenTable, su caja/POS), la reserva se envía directo a ese sistema.
   <br><button id="borrar">Borrar las reservas de prueba</button></p>
 </main>
 <div class="toast" id="toast"></div>
@@ -159,8 +154,7 @@ function revisar(){
   S.vencer();
   const l=S.load(),nv=l.filter(r=>!vistas.has(r.id));
   nv.forEach(r=>{vistas.add(r.id);nuevas.add(r.id);
-    const para=r.ejemplo?null:avisar(r);pintarAvisos();
-    $('toast').innerHTML=`<b>Nueva reserva</b>${r.nombre} · ${r.personas} personas · ${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa}${para?'<br><small>Aviso enviado por WhatsApp a '+para.map(p=>p.nombre).join(' y ')+'</small>':''}`;
+    $('toast').innerHTML=`<b>Nueva reserva</b>${r.nombre} · ${r.personas} personas · ${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa}`;
     $('toast').classList.add('on');sonido();setTimeout(()=>$('toast').classList.remove('on'),5000);
     $('f').value=r.fecha;$('h').value=S.aMin(r.hora);});
   pintar();
@@ -181,45 +175,13 @@ if(window.parent!==window)$('vermipag').onclick=e=>{e.preventDefault();parent.po
 // ---------- Editar mi página ----------
 {const c=S.pagina();$('ed-aviso').value=c.aviso||'';$('ed-hor').value=c.horario||'';$('ed-wa').value=c.wa||'';
  $('ed-ok').onclick=()=>{S.pagina({aviso:$('ed-aviso').value.trim(),horario:$('ed-hor').value.trim(),wa:$('ed-wa').value.trim()});$('ed-msg').textContent='Guardado. Ya se ve en la página.';setTimeout(()=>$('ed-msg').textContent='',4000)};}
-// ---------- Equipo, turnos y avisos ----------
-const EQK=S.KEY+'_equipo',AVK=S.KEY+'_avisos',DL=['D','L','M','X','J','V','S'];
-const eqLoad=()=>{try{const e=JSON.parse(localStorage.getItem(EQK));if(e)return e}catch(x){}
- return[{nombre:'Ana · recepción',tel:'809-555-0101',dias:[1,2,3],desde:'11:30',hasta:'23:00'},
-        {nombre:'Luis · recepción',tel:'809-555-0102',dias:[4,5,6,0],desde:'11:30',hasta:'23:30'},
-        {nombre:'Gerente (copia)',tel:'809-555-0100',dias:[0,1,2,3,4,5,6],desde:'00:00',hasta:'23:59'}]};
-const eqSave=e=>localStorage.setItem(EQK,JSON.stringify(e));
-const deTurno=(e,t=new Date())=>{const m=t.getHours()*60+t.getMinutes();return e.filter(p=>p.tel&&p.dias.includes(t.getDay())&&m>=S.aMin(p.desde)&&m<=S.aMin(p.hasta))};
-function pintarEquipo(){
- const e=eqLoad(),ya=deTurno(e);
- $('equipo').innerHTML=e.map((p,i)=>`<div class="eq ${ya.includes(p)?'turno':''}" data-i="${i}">
-  <input data-k="nombre" value="${p.nombre}" placeholder="Nombre"><input data-k="tel" value="${p.tel}" placeholder="WhatsApp">
-  <div class="dias">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-d="${d}" class="${p.dias.includes(d)?'on':''}">${DL[d]}</button>`).join('')}</div>
-  <input data-k="desde" type="time" value="${p.desde}"><input data-k="hasta" type="time" value="${p.hasta}"><button class="x" title="Quitar">×</button></div>`).join('');
- $('turnoya').textContent=ya.length?'De turno ahora: '+ya.map(p=>p.nombre).join(', '):'Ahora no hay nadie de turno: el aviso le llega al gerente.';
- document.querySelectorAll('.eq').forEach(row=>{const i=+row.dataset.i;
-  row.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const e=eqLoad();e[i][inp.dataset.k]=inp.value;eqSave(e);pintarEquipo()});
-  row.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const e=eqLoad(),d=+b.dataset.d,ds=e[i].dias;e[i].dias=ds.includes(d)?ds.filter(x=>x!==d):[...ds,d];eqSave(e);pintarEquipo()});
-  row.querySelector('.x').onclick=()=>{const e=eqLoad();e.splice(i,1);eqSave(e);pintarEquipo()};});
-}
-$('addp').onclick=()=>{const e=eqLoad();e.push({nombre:'',tel:'',dias:[1,2,3,4,5,6,0],desde:'12:00',hasta:'22:00'});eqSave(e);pintarEquipo()};
-const avLoad=()=>{try{return JSON.parse(localStorage.getItem(AVK))||[]}catch(x){return[]}};
-function avisar(r){
- const av=avLoad();if(av.some(a=>a.rid===r.id))return null;
- const e=eqLoad();let para=deTurno(e);if(!para.length)para=e.filter(p=>/gerente/i.test(p.nombre)).slice(0,1);if(!para.length)para=e.slice(0,1);
- const txt=`🍣 Nueva reserva · Shibuya Ichiban\n${r.nombre} · ${r.personas} personas\n${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa} (${S.ZONAS[r.zona]})${r.tel?'\nCliente: '+r.tel:''}${r.ocasion?'\nOcasión: '+r.ocasion:''}${r.nota?'\nNota: '+r.nota:''}\nCódigo ${r.id}`;
- para.forEach(p=>av.unshift({rid:r.id,para:p.nombre,tel:p.tel,txt,t:Date.now()}));
- localStorage.setItem(AVK,JSON.stringify(av.slice(0,30)));return para;
-}
-function pintarAvisos(){const av=avLoad();
- $('avisos').innerHTML=av.length?av.slice(0,10).map(a=>`<div class="para">Para ${a.para} · ${a.tel}</div><div class="msg">${a.txt}<small>${new Date(a.t).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})} ✓✓</small></div>`).join(''):'<div class="nada">Todavía no hay avisos. Haz una reserva en la página y mira cómo llega aquí.</div>';}
-pintarEquipo();pintarAvisos();setInterval(pintarEquipo,60000);
 // Al abrir desde la confirmación, resaltar la última reserva
-try{const u=JSON.parse(localStorage.getItem(S.KEY+'_ultima'));if(u&&Date.now()-u.creada<10*60e3){nuevas.add(u.id);avisar(u);pintarAvisos();$('f').value=u.fecha;$('h').value=S.aMin(u.hora);}}catch(e){}
+try{const u=JSON.parse(localStorage.getItem(S.KEY+'_ultima'));if(u&&Date.now()-u.creada<10*60e3){nuevas.add(u.id);$('f').value=u.fecha;$('h').value=S.aMin(u.hora);}}catch(e){}
 $('tol').value=S.tolerancia();$('tol').onchange=()=>{S.tolerancia($('tol').value);revisar()};
 $('f').onchange=pintar;$('h').onchange=pintar;
-addEventListener('storage',e=>{if(e.key===S.KEY)revisar();if(e.key===AVK)pintarAvisos();if(e.key===EQK)pintarEquipo()});
+addEventListener('storage',e=>{if(e.key===S.KEY)revisar()});
 setInterval(revisar,3000);
-$('borrar').onclick=()=>{if(confirm('¿Borrar todas las reservas de prueba?')){localStorage.removeItem(S.KEY);localStorage.removeItem(AVK);S.sembrar();pintarAvisos();vistas=new Set(S.load().map(r=>r.id));nuevas.clear();pintar()}};
+$('borrar').onclick=()=>{if(confirm('¿Borrar todas las reservas de prueba?')){localStorage.removeItem(S.KEY);S.sembrar();vistas=new Set(S.load().map(r=>r.id));nuevas.clear();pintar()}};
 pintar();
 </script>
 </body>
