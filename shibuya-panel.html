@@ -77,17 +77,23 @@ tr.nueva{animation:nv 3s}@keyframes nv{0%{background:rgba(255,143,203,.35)}100%{
 .wa .para{font-size:11px;color:#8696a0;align-self:flex-end;margin-bottom:-6px}
 .wa .nada{color:#8696a0;font-size:13px;text-align:center;padding:20px}
 @media(max-width:900px){.cols2{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr 30px;grid-template-areas:"n n x" "t t ." "d d ." "a b ."}}
+.quien{font-size:13px;color:var(--mute)}.quien b{color:var(--ink)}.quien button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;margin-left:8px;cursor:pointer;font:500 12px var(--sans)}
+.ed{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}.ed label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute)}
+.ed input{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:400 14px var(--sans)}
+body.recep .solo-ger{display:none!important}body.recep #equipo input,body.recep #equipo button{pointer-events:none}body.recep #equipo .x,body.recep #addp{display:none}
+.solo-lectura{font-size:12px;color:#ffd84d;margin:0 0 10px;display:none}body.recep .solo-lectura{display:block}
+@media(max-width:900px){.ed{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="lock"><div class="card"><div class="logo" style="justify-content:center"><span class="mk">渋</span></div>
-<h2>Panel del personal</h2><p>Solo el equipo de Shibuya Ichiban puede entrar.</p>
-<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button id="entrar">Entrar</button>
-<p class="err" id="pinerr"></p><p class="hint">Clave de muestra: 2468</p></div></div>
+<h2>Panel del personal</h2><p>Solo el equipo de Shibuya Ichiban puede entrar. Cada persona tiene su propio usuario.</p>
+<input id="usu" placeholder="Usuario" autocomplete="off" style="letter-spacing:0;font-size:16px;margin-bottom:10px"><input id="pin" type="password" placeholder="Contraseña" autocomplete="off" style="letter-spacing:.2em;font-size:16px"><button id="entrar">Entrar</button>
+<p class="err" id="pinerr"></p><p class="hint">Usuarios de muestra:<br>gerente / 2468 · recepcion / 1357</p></div></div>
 <div class="muestra">Panel de muestra · Pueblito Enterprises</div>
 <header>
   <div class="logo"><span class="mk">渋</span><span><b>SHIBUYA ICHIBAN</b><small>Panel de reservas · Blue Mall</small></span></div>
-  <div class="live"><i></i>En vivo: las reservas nuevas aparecen solas</div>
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="live"><i></i>En vivo: las reservas nuevas aparecen solas</div><div class="quien" id="quien"></div></div>
 </header>
 <main>
   <div class="ctrl">
@@ -109,8 +115,16 @@ tr.nueva{animation:nv 3s}@keyframes nv{0%{background:rgba(255,143,203,.35)}100%{
   </div>
   <div class="cols2">
     <div class="box"><h2>Equipo y turnos</h2><p class="sub">Cada reserva nueva le llega por WhatsApp a quien esté de turno en ese momento. Cambien los nombres, números, días y horas cuando quieran.</p>
-      <div id="equipo"></div><p class="turnoya" id="turnoya"></p><button class="bt" id="addp">+ Agregar persona</button></div>
+      <p class="solo-lectura">Solo el gerente puede cambiar el equipo y los turnos.</p><div id="equipo"></div><p class="turnoya" id="turnoya"></p><button class="bt" id="addp">+ Agregar persona</button></div>
     <div class="box"><h2>Avisos enviados</h2><p class="sub">Así le llega el mensaje al celular de la persona de turno.</p><div class="wa" id="avisos"></div></div>
+  </div>
+  <div class="box solo-ger" id="editar" style="margin-top:20px"><h2>Editar mi página</h2><p class="sub">Lo que cambies aquí se ve al momento en la página de los clientes. Sin programador.</p>
+    <div class="ed">
+      <label>Aviso destacado arriba de la página (déjalo vacío para quitarlo)<input id="ed-aviso" placeholder="Ej.: Este viernes, noche de omakase. ¡Reserva tu mesa!"></label>
+      <label>Horario<input id="ed-hor" placeholder="12:00 pm – 11:00 pm"></label>
+      <label>WhatsApp del restaurante<input id="ed-wa" placeholder="829-649-0672"></label>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px"><button class="bt" id="ed-ok">Guardar cambios</button><a class="bt" style="background:transparent;border:1px solid var(--line);color:var(--ink);text-decoration:none" href="shibuya-premium.html#visita" target="_blank" rel="noopener">Ver mi página</a><span id="ed-msg" style="color:#4ccf8f;font-size:13px"></span></div>
   </div>
   <p class="foot">Demostración: en esta muestra el panel lee las reservas hechas desde la página en este mismo dispositivo. En la versión final cada reserva llega por internet en segundos, desde el celular de cualquier cliente, y también avisa por WhatsApp o correo. Si el restaurante ya usa un sistema (OpenTable, su caja/POS), la reserva se envía directo a ese sistema.
   <br><button id="borrar">Borrar las reservas de prueba</button></p>
@@ -151,10 +165,18 @@ function revisar(){
   pintar();
 }
 // ---------- Candado del personal ----------
-const PIN='2468';
-if(sessionStorage.getItem('shb_ok')==='1')$('lock').remove();
-else{const go=()=>{if($('pin').value===PIN){sessionStorage.setItem('shb_ok','1');$('lock').remove();}else{$('pinerr').textContent='Clave incorrecta';$('pin').value='';}};
- $('entrar').onclick=go;$('pin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('pin').focus(),100);}
+// En la muestra los usuarios están aquí; en la versión real los revisa el servidor y cada persona tiene su contraseña.
+const USU={gerente:{clave:'2468',rol:'ger',nombre:'Gerente'},recepcion:{clave:'1357',rol:'rec',nombre:'Recepción'}};
+function entrarComo(u){const x=USU[u];document.body.classList.toggle('recep',x.rol==='rec');
+ $('quien').innerHTML=`Entraste como <b>${x.nombre}</b><button id="salir">Salir</button>`;$('salir').onclick=()=>{sessionStorage.removeItem('shb_u');location.reload()};
+ const l=$('lock');if(l)l.remove();}
+const yaU=sessionStorage.getItem('shb_u');
+if(yaU&&USU[yaU])entrarComo(yaU);
+else{const go=()=>{const u=$('usu').value.trim().toLowerCase().replace('ó','o');if(USU[u]&&USU[u].clave===$('pin').value){sessionStorage.setItem('shb_u',u);entrarComo(u);}else{$('pinerr').textContent='Usuario o contraseña incorrectos';$('pin').value='';}};
+ $('entrar').onclick=go;$('pin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('usu').focus(),100);}
+// ---------- Editar mi página ----------
+{const c=S.pagina();$('ed-aviso').value=c.aviso||'';$('ed-hor').value=c.horario||'';$('ed-wa').value=c.wa||'';
+ $('ed-ok').onclick=()=>{S.pagina({aviso:$('ed-aviso').value.trim(),horario:$('ed-hor').value.trim(),wa:$('ed-wa').value.trim()});$('ed-msg').textContent='Guardado. Ya se ve en la página.';setTimeout(()=>$('ed-msg').textContent='',4000)};}
 // ---------- Equipo, turnos y avisos ----------
 const EQK=S.KEY+'_equipo',AVK=S.KEY+'_avisos',DL=['D','L','M','X','J','V','S'];
 const eqLoad=()=>{try{const e=JSON.parse(localStorage.getItem(EQK));if(e)return e}catch(x){}

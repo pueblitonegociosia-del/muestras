@@ -93,6 +93,30 @@
   window.SR = { KEY, ZONAS, MESAS, HORAS, hhmm, aMin, h12, hoy, fechaBonita, load, save, activas, ocupadas, asignar, libres, crear, cambiar, mapa, sembrar, vencer, tolerancia };
   sembrar(); vencer(); setInterval(vencer, 30000);
 
+  // ---------- Contenido que el gerente edita desde su panel ----------
+  function pagina(v) { if (v) localStorage.setItem(KEY + '_pagina', JSON.stringify(v)); try { return JSON.parse(localStorage.getItem(KEY + '_pagina')) || {}; } catch (e) { return {}; } }
+  window.SR.pagina = pagina;
+  function aplicar() {
+    if (!document.getElementById('hrs')) return; // solo en la página de clientes
+    const c = pagina();
+    let b = document.getElementById('sr-aviso');
+    const base = document.querySelector('.muestra') ? 30 : 0, nav = document.getElementById('nav');
+    if (c.aviso) {
+      if (!b) { b = document.createElement('div'); b.id = 'sr-aviso'; b.style.cssText = 'position:fixed;left:0;right:0;top:' + base + 'px;height:38px;z-index:75;background:#d1308a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:600 14px/1.2 Jost,system-ui,sans-serif;padding:0 14px;overflow:hidden'; document.body.prepend(b); }
+      b.textContent = c.aviso;
+      if (nav) nav.style.top = (base + 38) + 'px'; document.body.style.paddingTop = (base + 38) + 'px';
+    } else { if (b) b.remove(); if (nav) nav.style.top = ''; document.body.style.paddingTop = ''; }
+    if (c.horario) { const sp = document.querySelectorAll('#hrs span'); if (sp[1]) sp[1].textContent = c.horario; }
+    if (c.wa) {
+      const n = c.wa.replace(/\D/g, '').replace(/^1/, '');
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+        a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/1' + n);
+        if (/WhatsApp\s*[\d-]+/.test(a.textContent)) a.textContent = a.textContent.replace(/[\d-]{7,}/, c.wa);
+      });
+    }
+  }
+  aplicar(); addEventListener('storage', e => { if (e.key === KEY + '_pagina') aplicar(); });
+
   // ---------- Widget de la página ----------
   const w = document.getElementById('sr-widget');
   if (!w) return;
@@ -120,7 +144,7 @@
       <label>Ocasión<select id="sr-oca"><option value="">Ninguna</option><option>Cumpleaños</option><option>Aniversario</option><option>Negocios</option><option>Cita</option></select></label>
       <label>Nota para el restaurante<input id="sr-nota" placeholder="Alergias, silla para bebé…"></label>
       <button class="btn btn-ac sr-ok" id="sr-ok" disabled>Confirmar reserva</button>
-      <p class="sr-demo">Muestra en vivo: aquí la reserva se guarda en este dispositivo. En la versión final llega al instante al sistema del restaurante. <a href="shibuya-panel.html" target="_blank" rel="noopener">Ver el panel del restaurante →</a></p>
+      <p class="sr-demo">Tu reserva queda confirmada al instante. Si necesitas cambiarla, escríbenos por WhatsApp.</p>
     </form>
   </div>
   <div class="sr-conf" id="sr-conf" hidden></div>`;
@@ -163,8 +187,8 @@
     $('sr-conf').innerHTML = `<div class="sr-ck">✓</div><h3>¡Reserva confirmada, ${r.nombre.split(' ')[0]}!</h3>
       <p><b>${fechaBonita(r.fecha)} · ${h12(aMin(r.hora))}</b> · ${r.personas} personas · Mesa ${r.mesa} (${ZONAS[r.zona]})</p>
       <p class="sr-cod">Código <b>${r.id}</b></p>
-      <p>El restaurante ya la recibió en su panel y la recepción de turno recibió un aviso por WhatsApp. Te esperamos en Blue Mall, 1er nivel.</p>
-      <div class="sr-bts"><a class="btn btn-ac" href="shibuya-panel.html" target="_blank" rel="noopener">Ver cómo le llegó al restaurante</a><button class="btn btn-line" type="button" id="sr-otra">Hacer otra reserva</button></div>`;
+      <p>El restaurante ya recibió tu reserva. Te esperamos en Blue Mall, 1er nivel.</p>
+      <div class="sr-bts"><button class="btn btn-ac" type="button" id="sr-otra">Hacer otra reserva</button></div>`;
     $('sr-conf').scrollIntoView({ behavior: 'smooth', block: 'center' });
     $('sr-otra').onclick = () => { $('sr-conf').hidden = true; st.hora = null; st.mesa = null; st.personas = 2; st.zona = 'todas'; $('sr-form').reset(); todo(); };
     todo();
