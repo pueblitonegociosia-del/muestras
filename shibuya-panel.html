@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de reservas · Shibuya Ichiban</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d13;--bg2:#1b141c;--bg3:#271c28;--ac:#ff8fcb;--ink:#f7f0f4;--mute:#bcaeb6;--line:rgba(255,143,203,.22);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans)}
+.muestra{background:#ffd84d;color:#111;text-align:center;font:600 13px/30px system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}.logo .mk{width:40px;height:40px;border-radius:50%;border:1px solid var(--ac);display:grid;place-items:center;color:var(--ac)}
+.logo b{display:block;letter-spacing:.2em;font-size:14px}.logo small{color:var(--ac);font-size:12px}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:#4ccf8f}.live i{width:9px;height:9px;border-radius:50%;background:#4ccf8f;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+main{padding:24px 28px;max-width:1300px;margin:auto}
+.ctrl{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:22px}
+.ctrl label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute)}
+.ctrl input,.ctrl select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:400 15px var(--sans)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font:600 34px/1 var(--serif);color:var(--ac)}.stat span{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h2{font:600 26px/1.1 var(--serif);margin:0 0 4px}.box .sub{color:var(--mute);font-size:13px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+td .n{font-weight:600}td .t{color:var(--mute);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-top:4px}
+.tag.ej{background:rgba(255,255,255,.07);color:var(--mute)}.tag.oc{background:rgba(255,143,203,.15);color:var(--ac)}
+.est{font-size:12px;font-weight:600}.est.confirmada{color:#ffd84d}.est.llego{color:#4ccf8f}.est.cancelada{color:#ff6b6b;text-decoration:line-through}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.acc button,.acc a{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 9px;font:500 12px var(--sans);cursor:pointer;text-decoration:none}
+.acc button:hover,.acc a:hover{border-color:var(--ac)}
+tr.nueva{animation:nv 3s}@keyframes nv{0%{background:rgba(255,143,203,.35)}100%{background:transparent}}
+.vacio{color:var(--mute);text-align:center;padding:30px}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--ac);color:#1a0710;border-radius:16px;padding:16px 20px;font-weight:500;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(150%);transition:.4s;max-width:360px;z-index:9}
+.toast.on{transform:none}.toast b{display:block;font:600 20px var(--serif)}
+.foot{color:var(--mute);font-size:12px;margin-top:26px;line-height:1.6}
+.foot button{background:none;border:none;color:var(--ac);cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+/* mapa */
+.sr-mapa{display:flex;flex-direction:column;gap:14px}
+.sr-zona>span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.sr-mesas{display:flex;flex-wrap:wrap;gap:8px}
+.sr-mesa{border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 13px/1.1 var(--sans)}
+.sr-mesa small{font-weight:400;font-size:10px;opacity:.7}
+.sr-mesa.c2{width:52px;height:52px;border-radius:50%}.sr-mesa.c4{width:66px;height:58px}.sr-mesa.c6{width:84px;height:58px}.sr-mesa.c10{width:130px;height:60px}
+.sr-mesa.lib{border-color:#4ccf8f;background:rgba(76,207,143,.12)}
+.sr-mesa.ocu{background:rgba(255,143,203,.22);border-color:var(--ac);color:var(--ink)}
+.sr-ley{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--mute)}
+.sr-ley i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:-8px;border:1px solid}
+.sr-ley i.lib{border-color:#4ccf8f;background:rgba(76,207,143,.2)}.sr-ley i.ocu{border-color:var(--ac);background:rgba(255,143,203,.3)}.sr-ley i.sel{display:none}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main,header{padding-left:16px;padding-right:16px}.acc{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="muestra">Panel de muestra · Pueblito Enterprises</div>
+<header>
+  <div class="logo"><span class="mk">渋</span><span><b>SHIBUYA ICHIBAN</b><small>Panel de reservas · Blue Mall</small></span></div>
+  <div class="live"><i></i>En vivo: las reservas nuevas aparecen solas</div>
+</header>
+<main>
+  <div class="ctrl">
+    <label>Día<input type="date" id="f"></label>
+    <label>Ver mesas a las<select id="h"></select></label>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s1">0</b><span>reservas del día</span></div>
+    <div class="stat"><b id="s2">0</b><span>personas esperadas</span></div>
+    <div class="stat"><b id="s3">0</b><span>mesas ocupadas a esa hora</span></div>
+    <div class="stat"><b id="s4">0</b><span>ya llegaron</span></div>
+  </div>
+  <div class="cols">
+    <div class="box"><h2>Mesas</h2><p class="sub" id="sub-mapa"></p><div class="sr-mapa" id="mapa"></div></div>
+    <div class="box"><h2>Reservas</h2><p class="sub">Las nuevas se marcan en rosado. Toca "Llegó" cuando el cliente se siente.</p>
+      <table><thead><tr><th>Hora</th><th>Cliente</th><th>Mesa</th><th>Estado</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+  </div>
+  <p class="foot">Demostración: en esta muestra el panel lee las reservas hechas desde la página en este mismo dispositivo. En la versión final cada reserva llega por internet en segundos, desde el celular de cualquier cliente, y también avisa por WhatsApp o correo. Si el restaurante ya usa un sistema (OpenTable, su caja/POS), la reserva se envía directo a ese sistema.
+  <br><button id="borrar">Borrar las reservas de prueba</button></p>
+</main>
+<div class="toast" id="toast"></div>
+<script src="shibuya-reservas.js"></script>
+<script>
+const S=window.SR,$=id=>document.getElementById(id);
+const ahora=()=>{const t=new Date(),m=t.getHours()*60+t.getMinutes();return S.HORAS.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a)};
+$('f').value=S.hoy(0);
+$('h').innerHTML=S.HORAS.map(m=>`<option value="${m}">${S.h12(m)}</option>`).join('');
+$('h').value=ahora();
+let vistas=new Set(S.load().map(r=>r.id)),nuevas=new Set();
+function pintar(){
+  const f=$('f').value,m=+$('h').value,l=S.load().filter(r=>r.fecha===f).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const act=l.filter(r=>r.estado!=='cancelada');
+  $('s1').textContent=act.length;$('s2').textContent=act.reduce((a,r)=>a+(+r.personas),0);
+  $('s3').textContent=S.ocupadas(f,m).size+' / '+S.MESAS.length;$('s4').textContent=l.filter(r=>r.estado==='llego').length;
+  $('sub-mapa').textContent=S.fechaBonita(f)+' · '+S.h12(m)+' (cada reserva ocupa su mesa 2 horas)';
+  S.mapa($('mapa'),f,m,{});
+  $('lista').innerHTML=l.length?l.map(r=>`<tr class="${nuevas.has(r.id)?'nueva':''}"><td><b>${S.h12(S.aMin(r.hora))}</b></td>
+   <td><div class="n">${r.nombre}</div><div class="t">${r.personas} personas${r.tel?' · '+r.tel:''}${r.nota?' · '+r.nota:''}</div>
+   ${r.ocasion?`<span class="tag oc">${r.ocasion}</span> `:''}${r.ejemplo?'<span class="tag ej">ejemplo</span>':''}</td>
+   <td>${r.mesa}<div class="t">${S.ZONAS[r.zona]}</div></td><td><span class="est ${r.estado}">${{confirmada:'Confirmada',llego:'Llegó',cancelada:'Cancelada'}[r.estado]}</span><div class="t">${r.id}</div></td>
+   <td><div class="acc">${r.estado==='confirmada'?`<button data-a="llego" data-id="${r.id}">Llegó</button><button data-a="cancelada" data-id="${r.id}">Cancelar</button>`:''}
+   ${r.tel?`<a href="https://wa.me/1${r.tel.replace(/\D/g,'').replace(/^1/,'')}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></td></tr>`).join(''):'<tr><td colspan="5" class="vacio">No hay reservas para este día.</td></tr>';
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.cambiar(b.dataset.id,b.dataset.a);pintar()});
+}
+function sonido(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.start();o.stop(c.currentTime+.6)}catch(e){}}
+function revisar(){
+  const l=S.load(),nv=l.filter(r=>!vistas.has(r.id));
+  nv.forEach(r=>{vistas.add(r.id);nuevas.add(r.id);
+    $('toast').innerHTML=`<b>Nueva reserva</b>${r.nombre} · ${r.personas} personas · ${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa}`;
+    $('toast').classList.add('on');sonido();setTimeout(()=>$('toast').classList.remove('on'),5000);
+    $('f').value=r.fecha;$('h').value=S.aMin(r.hora);});
+  pintar();
+}
+// Al abrir desde la confirmación, resaltar la última reserva
+try{const u=JSON.parse(localStorage.getItem(S.KEY+'_ultima'));if(u&&Date.now()-u.creada<10*60e3){nuevas.add(u.id);$('f').value=u.fecha;$('h').value=S.aMin(u.hora);}}catch(e){}
+$('f').onchange=pintar;$('h').onchange=pintar;
+addEventListener('storage',e=>{if(e.key===S.KEY)revisar()});
+setInterval(revisar,3000);
+$('borrar').onclick=()=>{if(confirm('¿Borrar todas las reservas de prueba?')){localStorage.removeItem(S.KEY);S.sembrar();vistas=new Set(S.load().map(r=>r.id));nuevas.clear();pintar()}};
+pintar();
+</script>
+</body>
+</html>
