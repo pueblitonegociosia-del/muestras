@@ -163,7 +163,7 @@
     $('sr-conf').innerHTML = `<div class="sr-ck">✓</div><h3>¡Reserva confirmada, ${r.nombre.split(' ')[0]}!</h3>
       <p><b>${fechaBonita(r.fecha)} · ${h12(aMin(r.hora))}</b> · ${r.personas} personas · Mesa ${r.mesa} (${ZONAS[r.zona]})</p>
       <p class="sr-cod">Código <b>${r.id}</b></p>
-      <p>El restaurante ya la recibió en su panel. Te esperamos en Blue Mall, 1er nivel.</p>
+      <p>El restaurante ya la recibió en su panel y la recepción de turno recibió un aviso por WhatsApp. Te esperamos en Blue Mall, 1er nivel.</p>
       <div class="sr-bts"><a class="btn btn-ac" href="shibuya-panel.html" target="_blank" rel="noopener">Ver cómo le llegó al restaurante</a><button class="btn btn-line" type="button" id="sr-otra">Hacer otra reserva</button></div>`;
     $('sr-conf').scrollIntoView({ behavior: 'smooth', block: 'center' });
     $('sr-otra').onclick = () => { $('sr-conf').hidden = true; st.hora = null; st.mesa = null; st.personas = 2; st.zona = 'todas'; $('sr-form').reset(); todo(); };

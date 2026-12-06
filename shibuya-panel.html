@@ -55,9 +55,35 @@ tr.nueva{animation:nv 3s}@keyframes nv{0%{background:rgba(255,143,203,.35)}100%{
 .sr-ley i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:-8px;border:1px solid}
 .sr-ley i.lib{border-color:#4ccf8f;background:rgba(76,207,143,.2)}.sr-ley i.ocu{border-color:var(--ac);background:rgba(255,143,203,.3)}.sr-ley i.sel{display:none}
 @media(max-width:900px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main,header{padding-left:16px;padding-right:16px}.acc{flex-direction:column}}
+/* candado, turnos y avisos */
+#lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:grid;place-items:center;padding:20px}
+#lock .card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:34px 28px;max-width:360px;width:100%;text-align:center}
+#lock h2{font:600 30px/1.1 var(--serif);margin:12px 0 6px}#lock p{color:var(--mute);font-size:14px;margin:0 0 18px}
+#lock input{width:100%;text-align:center;letter-spacing:.5em;font:600 24px var(--sans);background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px}
+#lock button,.bt{background:var(--ac);color:#1a0710;border:none;border-radius:12px;padding:12px 18px;font:600 14px var(--sans);cursor:pointer}
+#lock button{width:100%;margin-top:12px}#lock .err{color:#ff6b6b;font-size:13px;min-height:18px;margin:8px 0 0}#lock .hint{font-size:12px;margin-top:14px;color:#ffd84d}
+.cols2{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start;margin-top:20px}
+.eq{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 30px;grid-template-areas:"n n t t x" "d d a b .";gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.eq>[data-k=nombre]{grid-area:n}.eq>[data-k=tel]{grid-area:t}.eq>.dias{grid-area:d}.eq>[data-k=desde]{grid-area:a}.eq>[data-k=hasta]{grid-area:b}.eq>.x{grid-area:x}
+.eq input{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px;font:400 13px var(--sans);width:100%}
+.dias{display:flex;gap:3px;flex-wrap:wrap}.dias button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 11px var(--sans);cursor:pointer;padding:0}
+.dias button.on{background:var(--ac);border-color:var(--ac);color:#1a0710}
+.eq .x{background:none;border:none;color:var(--mute);cursor:pointer;font-size:18px}
+.eq.turno{background:rgba(76,207,143,.08);border-radius:10px;padding-left:8px}
+.turnoya{font-size:13px;color:#4ccf8f;margin:12px 0}
+.wa{background:#0b141a;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto}
+.wa .msg{background:#005c4b;color:#e9edef;border-radius:10px 10px 2px 10px;padding:8px 10px;font-size:13px;line-height:1.45;align-self:flex-end;max-width:92%;white-space:pre-line}
+.wa .msg small{display:block;text-align:right;color:#8fbfb3;font-size:11px;margin-top:4px}
+.wa .para{font-size:11px;color:#8696a0;align-self:flex-end;margin-bottom:-6px}
+.wa .nada{color:#8696a0;font-size:13px;text-align:center;padding:20px}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr 30px;grid-template-areas:"n n x" "t t ." "d d ." "a b ."}}
 </style>
 </head>
 <body>
+<div id="lock"><div class="card"><div class="logo" style="justify-content:center"><span class="mk">渋</span></div>
+<h2>Panel del personal</h2><p>Solo el equipo de Shibuya Ichiban puede entrar.</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button id="entrar">Entrar</button>
+<p class="err" id="pinerr"></p><p class="hint">Clave de muestra: 2468</p></div></div>
 <div class="muestra">Panel de muestra · Pueblito Enterprises</div>
 <header>
   <div class="logo"><span class="mk">渋</span><span><b>SHIBUYA ICHIBAN</b><small>Panel de reservas · Blue Mall</small></span></div>
@@ -80,6 +106,11 @@ tr.nueva{animation:nv 3s}@keyframes nv{0%{background:rgba(255,143,203,.35)}100%{
     <div class="box"><h2>Mesas</h2><p class="sub" id="sub-mapa"></p><div class="sr-mapa" id="mapa"></div></div>
     <div class="box"><h2>Reservas</h2><p class="sub">Las nuevas se marcan en rosado. Toca "Llegó" cuando el cliente se siente. Si no llega a tiempo, la reserva se vence sola y la mesa queda libre.</p>
       <table><thead><tr><th>Hora</th><th>Cliente</th><th>Mesa</th><th>Estado</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+  </div>
+  <div class="cols2">
+    <div class="box"><h2>Equipo y turnos</h2><p class="sub">Cada reserva nueva le llega por WhatsApp a quien esté de turno en ese momento. Cambien los nombres, números, días y horas cuando quieran.</p>
+      <div id="equipo"></div><p class="turnoya" id="turnoya"></p><button class="bt" id="addp">+ Agregar persona</button></div>
+    <div class="box"><h2>Avisos enviados</h2><p class="sub">Así le llega el mensaje al celular de la persona de turno.</p><div class="wa" id="avisos"></div></div>
   </div>
   <p class="foot">Demostración: en esta muestra el panel lee las reservas hechas desde la página en este mismo dispositivo. En la versión final cada reserva llega por internet en segundos, desde el celular de cualquier cliente, y también avisa por WhatsApp o correo. Si el restaurante ya usa un sistema (OpenTable, su caja/POS), la reserva se envía directo a ese sistema.
   <br><button id="borrar">Borrar las reservas de prueba</button></p>
@@ -113,18 +144,56 @@ function revisar(){
   S.vencer();
   const l=S.load(),nv=l.filter(r=>!vistas.has(r.id));
   nv.forEach(r=>{vistas.add(r.id);nuevas.add(r.id);
-    $('toast').innerHTML=`<b>Nueva reserva</b>${r.nombre} · ${r.personas} personas · ${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa}`;
+    const para=r.ejemplo?null:avisar(r);pintarAvisos();
+    $('toast').innerHTML=`<b>Nueva reserva</b>${r.nombre} · ${r.personas} personas · ${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa}${para?'<br><small>Aviso enviado por WhatsApp a '+para.map(p=>p.nombre).join(' y ')+'</small>':''}`;
     $('toast').classList.add('on');sonido();setTimeout(()=>$('toast').classList.remove('on'),5000);
     $('f').value=r.fecha;$('h').value=S.aMin(r.hora);});
   pintar();
 }
+// ---------- Candado del personal ----------
+const PIN='2468';
+if(sessionStorage.getItem('shb_ok')==='1')$('lock').remove();
+else{const go=()=>{if($('pin').value===PIN){sessionStorage.setItem('shb_ok','1');$('lock').remove();}else{$('pinerr').textContent='Clave incorrecta';$('pin').value='';}};
+ $('entrar').onclick=go;$('pin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('pin').focus(),100);}
+// ---------- Equipo, turnos y avisos ----------
+const EQK=S.KEY+'_equipo',AVK=S.KEY+'_avisos',DL=['D','L','M','X','J','V','S'];
+const eqLoad=()=>{try{const e=JSON.parse(localStorage.getItem(EQK));if(e)return e}catch(x){}
+ return[{nombre:'Ana · recepción',tel:'809-555-0101',dias:[1,2,3],desde:'11:30',hasta:'23:00'},
+        {nombre:'Luis · recepción',tel:'809-555-0102',dias:[4,5,6,0],desde:'11:30',hasta:'23:30'},
+        {nombre:'Gerente (copia)',tel:'809-555-0100',dias:[0,1,2,3,4,5,6],desde:'00:00',hasta:'23:59'}]};
+const eqSave=e=>localStorage.setItem(EQK,JSON.stringify(e));
+const deTurno=(e,t=new Date())=>{const m=t.getHours()*60+t.getMinutes();return e.filter(p=>p.tel&&p.dias.includes(t.getDay())&&m>=S.aMin(p.desde)&&m<=S.aMin(p.hasta))};
+function pintarEquipo(){
+ const e=eqLoad(),ya=deTurno(e);
+ $('equipo').innerHTML=e.map((p,i)=>`<div class="eq ${ya.includes(p)?'turno':''}" data-i="${i}">
+  <input data-k="nombre" value="${p.nombre}" placeholder="Nombre"><input data-k="tel" value="${p.tel}" placeholder="WhatsApp">
+  <div class="dias">${[1,2,3,4,5,6,0].map(d=>`<button type="button" data-d="${d}" class="${p.dias.includes(d)?'on':''}">${DL[d]}</button>`).join('')}</div>
+  <input data-k="desde" type="time" value="${p.desde}"><input data-k="hasta" type="time" value="${p.hasta}"><button class="x" title="Quitar">×</button></div>`).join('');
+ $('turnoya').textContent=ya.length?'De turno ahora: '+ya.map(p=>p.nombre).join(', '):'Ahora no hay nadie de turno: el aviso le llega al gerente.';
+ document.querySelectorAll('.eq').forEach(row=>{const i=+row.dataset.i;
+  row.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const e=eqLoad();e[i][inp.dataset.k]=inp.value;eqSave(e);pintarEquipo()});
+  row.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const e=eqLoad(),d=+b.dataset.d,ds=e[i].dias;e[i].dias=ds.includes(d)?ds.filter(x=>x!==d):[...ds,d];eqSave(e);pintarEquipo()});
+  row.querySelector('.x').onclick=()=>{const e=eqLoad();e.splice(i,1);eqSave(e);pintarEquipo()};});
+}
+$('addp').onclick=()=>{const e=eqLoad();e.push({nombre:'',tel:'',dias:[1,2,3,4,5,6,0],desde:'12:00',hasta:'22:00'});eqSave(e);pintarEquipo()};
+const avLoad=()=>{try{return JSON.parse(localStorage.getItem(AVK))||[]}catch(x){return[]}};
+function avisar(r){
+ const av=avLoad();if(av.some(a=>a.rid===r.id))return null;
+ const e=eqLoad();let para=deTurno(e);if(!para.length)para=e.filter(p=>/gerente/i.test(p.nombre)).slice(0,1);if(!para.length)para=e.slice(0,1);
+ const txt=`🍣 Nueva reserva · Shibuya Ichiban\n${r.nombre} · ${r.personas} personas\n${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa} (${S.ZONAS[r.zona]})${r.tel?'\nCliente: '+r.tel:''}${r.ocasion?'\nOcasión: '+r.ocasion:''}${r.nota?'\nNota: '+r.nota:''}\nCódigo ${r.id}`;
+ para.forEach(p=>av.unshift({rid:r.id,para:p.nombre,tel:p.tel,txt,t:Date.now()}));
+ localStorage.setItem(AVK,JSON.stringify(av.slice(0,30)));return para;
+}
+function pintarAvisos(){const av=avLoad();
+ $('avisos').innerHTML=av.length?av.slice(0,10).map(a=>`<div class="para">Para ${a.para} · ${a.tel}</div><div class="msg">${a.txt}<small>${new Date(a.t).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'})} ✓✓</small></div>`).join(''):'<div class="nada">Todavía no hay avisos. Haz una reserva en la página y mira cómo llega aquí.</div>';}
+pintarEquipo();pintarAvisos();setInterval(pintarEquipo,60000);
 // Al abrir desde la confirmación, resaltar la última reserva
-try{const u=JSON.parse(localStorage.getItem(S.KEY+'_ultima'));if(u&&Date.now()-u.creada<10*60e3){nuevas.add(u.id);$('f').value=u.fecha;$('h').value=S.aMin(u.hora);}}catch(e){}
+try{const u=JSON.parse(localStorage.getItem(S.KEY+'_ultima'));if(u&&Date.now()-u.creada<10*60e3){nuevas.add(u.id);avisar(u);pintarAvisos();$('f').value=u.fecha;$('h').value=S.aMin(u.hora);}}catch(e){}
 $('tol').value=S.tolerancia();$('tol').onchange=()=>{S.tolerancia($('tol').value);revisar()};
 $('f').onchange=pintar;$('h').onchange=pintar;
-addEventListener('storage',e=>{if(e.key===S.KEY)revisar()});
+addEventListener('storage',e=>{if(e.key===S.KEY)revisar();if(e.key===AVK)pintarAvisos();if(e.key===EQK)pintarEquipo()});
 setInterval(revisar,3000);
-$('borrar').onclick=()=>{if(confirm('¿Borrar todas las reservas de prueba?')){localStorage.removeItem(S.KEY);S.sembrar();vistas=new Set(S.load().map(r=>r.id));nuevas.clear();pintar()}};
+$('borrar').onclick=()=>{if(confirm('¿Borrar todas las reservas de prueba?')){localStorage.removeItem(S.KEY);localStorage.removeItem(AVK);S.sembrar();pintarAvisos();vistas=new Set(S.load().map(r=>r.id));nuevas.clear();pintar()}};
 pintar();
 </script>
 </body>
