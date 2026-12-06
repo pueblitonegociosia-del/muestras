@@ -117,6 +117,26 @@
   }
   aplicar(); addEventListener('storage', e => { if (e.key === KEY + '_pagina') aplicar(); });
 
+  // ---------- Puerta del personal (misma página, el cliente no la ve) ----------
+  if (document.getElementById('hrs')) {
+    const ft = document.querySelector('footer .wrap');
+    if (ft) { const l = document.createElement('a'); l.href = '#personal'; l.textContent = 'Personal'; l.style.cssText = 'opacity:.35;font-size:12px;color:inherit;text-decoration:none'; ft.appendChild(l); }
+    let ov = null;
+    const abrir = () => {
+      if (ov) return;
+      ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:200;background:#120d13';
+      ov.innerHTML = '<iframe src="shibuya-panel.html" title="Panel del personal" style="border:0;width:100%;height:100%"></iframe>' +
+        '<button type="button" style="position:fixed;left:14px;bottom:14px;z-index:201;background:#ff8fcb;color:#1a0710;border:0;border-radius:12px;padding:10px 16px;font:600 13px Jost,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)">← Volver a la página</button>';
+      ov.querySelector('button').onclick = cerrar;
+      document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden';
+    };
+    const cerrar = () => { if (!ov) return; ov.remove(); ov = null; document.documentElement.style.overflow = ''; if (location.hash === '#personal') history.replaceState(null, '', location.pathname + location.search); };
+    const ver = () => { if (location.hash === '#personal') abrir(); };
+    addEventListener('hashchange', ver); ver();
+    addEventListener('message', e => { if (e.origin === location.origin && e.data === 'shb-cerrar-panel') cerrar(); });
+  }
+
   // ---------- Widget de la página ----------
   const w = document.getElementById('sr-widget');
   if (!w) return;
