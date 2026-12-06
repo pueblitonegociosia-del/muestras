@@ -20,7 +20,7 @@ main{padding:24px 28px;max-width:1300px;margin:auto}
 .ctrl{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:22px}
 .ctrl label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute)}
 .ctrl input,.ctrl select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:400 15px var(--sans)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
 .stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
 .stat b{display:block;font:600 34px/1 var(--serif);color:var(--ac)}.stat span{font-size:13px;color:var(--mute)}
 .cols{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}
@@ -32,7 +32,7 @@ td{padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align
 td .n{font-weight:600}td .t{color:var(--mute);font-size:12px}
 .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-top:4px}
 .tag.ej{background:rgba(255,255,255,.07);color:var(--mute)}.tag.oc{background:rgba(255,143,203,.15);color:var(--ac)}
-.est{font-size:12px;font-weight:600}.est.confirmada{color:#ffd84d}.est.llego{color:#4ccf8f}.est.cancelada{color:#ff6b6b;text-decoration:line-through}
+.est{font-size:12px;font-weight:600}.est.confirmada{color:#ffd84d}.est.llego{color:#4ccf8f}.est.nollego{color:#ff9f43}.est.cancelada{color:#ff6b6b;text-decoration:line-through}
 .acc{display:flex;gap:6px;flex-wrap:wrap}
 .acc button,.acc a{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 9px;font:500 12px var(--sans);cursor:pointer;text-decoration:none}
 .acc button:hover,.acc a:hover{border-color:var(--ac)}
@@ -67,16 +67,18 @@ tr.nueva{animation:nv 3s}@keyframes nv{0%{background:rgba(255,143,203,.35)}100%{
   <div class="ctrl">
     <label>Día<input type="date" id="f"></label>
     <label>Ver mesas a las<select id="h"></select></label>
+    <label>Si no llega, liberar la mesa a los<select id="tol"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></label>
   </div>
   <div class="stats">
     <div class="stat"><b id="s1">0</b><span>reservas del día</span></div>
     <div class="stat"><b id="s2">0</b><span>personas esperadas</span></div>
     <div class="stat"><b id="s3">0</b><span>mesas ocupadas a esa hora</span></div>
     <div class="stat"><b id="s4">0</b><span>ya llegaron</span></div>
+    <div class="stat"><b id="s5">0</b><span>no llegaron (mesa liberada)</span></div>
   </div>
   <div class="cols">
     <div class="box"><h2>Mesas</h2><p class="sub" id="sub-mapa"></p><div class="sr-mapa" id="mapa"></div></div>
-    <div class="box"><h2>Reservas</h2><p class="sub">Las nuevas se marcan en rosado. Toca "Llegó" cuando el cliente se siente.</p>
+    <div class="box"><h2>Reservas</h2><p class="sub">Las nuevas se marcan en rosado. Toca "Llegó" cuando el cliente se siente. Si no llega a tiempo, la reserva se vence sola y la mesa queda libre.</p>
       <table><thead><tr><th>Hora</th><th>Cliente</th><th>Mesa</th><th>Estado</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
   </div>
   <p class="foot">Demostración: en esta muestra el panel lee las reservas hechas desde la página en este mismo dispositivo. En la versión final cada reserva llega por internet en segundos, desde el celular de cualquier cliente, y también avisa por WhatsApp o correo. Si el restaurante ya usa un sistema (OpenTable, su caja/POS), la reserva se envía directo a ese sistema.
@@ -93,21 +95,22 @@ $('h').value=ahora();
 let vistas=new Set(S.load().map(r=>r.id)),nuevas=new Set();
 function pintar(){
   const f=$('f').value,m=+$('h').value,l=S.load().filter(r=>r.fecha===f).sort((a,b)=>a.hora.localeCompare(b.hora));
-  const act=l.filter(r=>r.estado!=='cancelada');
+  const act=l.filter(r=>r.estado!=='cancelada'&&r.estado!=='nollego');
   $('s1').textContent=act.length;$('s2').textContent=act.reduce((a,r)=>a+(+r.personas),0);
-  $('s3').textContent=S.ocupadas(f,m).size+' / '+S.MESAS.length;$('s4').textContent=l.filter(r=>r.estado==='llego').length;
+  $('s3').textContent=S.ocupadas(f,m).size+' / '+S.MESAS.length;$('s4').textContent=l.filter(r=>r.estado==='llego').length;$('s5').textContent=l.filter(r=>r.estado==='nollego').length;
   $('sub-mapa').textContent=S.fechaBonita(f)+' · '+S.h12(m)+' (cada reserva ocupa su mesa 2 horas)';
   S.mapa($('mapa'),f,m,{});
   $('lista').innerHTML=l.length?l.map(r=>`<tr class="${nuevas.has(r.id)?'nueva':''}"><td><b>${S.h12(S.aMin(r.hora))}</b></td>
    <td><div class="n">${r.nombre}</div><div class="t">${r.personas} personas${r.tel?' · '+r.tel:''}${r.nota?' · '+r.nota:''}</div>
    ${r.ocasion?`<span class="tag oc">${r.ocasion}</span> `:''}${r.ejemplo?'<span class="tag ej">ejemplo</span>':''}</td>
-   <td>${r.mesa}<div class="t">${S.ZONAS[r.zona]}</div></td><td><span class="est ${r.estado}">${{confirmada:'Confirmada',llego:'Llegó',cancelada:'Cancelada'}[r.estado]}</span><div class="t">${r.id}</div></td>
+   <td>${r.mesa}<div class="t">${S.ZONAS[r.zona]}</div></td><td><span class="est ${r.estado}">${{confirmada:'Confirmada',llego:'Llegó',cancelada:'Cancelada',nollego:'No llegó · mesa liberada'}[r.estado]}</span><div class="t">${r.id}</div></td>
    <td><div class="acc">${r.estado==='confirmada'?`<button data-a="llego" data-id="${r.id}">Llegó</button><button data-a="cancelada" data-id="${r.id}">Cancelar</button>`:''}
    ${r.tel?`<a href="https://wa.me/1${r.tel.replace(/\D/g,'').replace(/^1/,'')}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></td></tr>`).join(''):'<tr><td colspan="5" class="vacio">No hay reservas para este día.</td></tr>';
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.cambiar(b.dataset.id,b.dataset.a);pintar()});
 }
 function sonido(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.start();o.stop(c.currentTime+.6)}catch(e){}}
 function revisar(){
+  S.vencer();
   const l=S.load(),nv=l.filter(r=>!vistas.has(r.id));
   nv.forEach(r=>{vistas.add(r.id);nuevas.add(r.id);
     $('toast').innerHTML=`<b>Nueva reserva</b>${r.nombre} · ${r.personas} personas · ${S.fechaBonita(r.fecha)}, ${S.h12(S.aMin(r.hora))} · Mesa ${r.mesa}`;
@@ -117,6 +120,7 @@ function revisar(){
 }
 // Al abrir desde la confirmación, resaltar la última reserva
 try{const u=JSON.parse(localStorage.getItem(S.KEY+'_ultima'));if(u&&Date.now()-u.creada<10*60e3){nuevas.add(u.id);$('f').value=u.fecha;$('h').value=S.aMin(u.hora);}}catch(e){}
+$('tol').value=S.tolerancia();$('tol').onchange=()=>{S.tolerancia($('tol').value);revisar()};
 $('f').onchange=pintar;$('h').onchange=pintar;
 addEventListener('storage',e=>{if(e.key===S.KEY)revisar()});
 setInterval(revisar,3000);

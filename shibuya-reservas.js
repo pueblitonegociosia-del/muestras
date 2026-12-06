@@ -24,7 +24,14 @@
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function save(l) { localStorage.setItem(KEY, JSON.stringify(l)); }
-  function activas(fecha) { return load().filter(r => r.fecha === fecha && r.estado !== 'cancelada'); }
+  function activas(fecha) { return load().filter(r => r.fecha === fecha && r.estado !== 'cancelada' && r.estado !== 'nollego'); }
+  // Tolerancia: si el cliente no llega X minutos después de su hora, la reserva se vence sola y la mesa queda libre.
+  function tolerancia(v) { if (v) localStorage.setItem(KEY + '_tol', v); return +(localStorage.getItem(KEY + '_tol') || 20); }
+  function vencer() {
+    const l = load(), t = new Date(), ahora = t.getHours() * 60 + t.getMinutes(), f0 = hoy(0), tol = tolerancia(); let n = 0;
+    l.forEach(r => { if (r.estado === 'confirmada' && (r.fecha < f0 || (r.fecha === f0 && ahora > aMin(r.hora) + tol))) { r.estado = 'nollego'; r.vencida = Date.now(); n++; } });
+    if (n) save(l); return n;
+  }
   function ocupadas(fecha, min, ignorar) {
     const s = new Set();
     activas(fecha).forEach(r => { if (r.id !== ignorar && Math.abs(aMin(r.hora) - min) < DUR) s.add(r.mesa); });
@@ -83,8 +90,8 @@
     if (opts.onPick) cont.querySelectorAll('.sr-mesa.lib,.sr-mesa.sel').forEach(b => b.onclick = () => opts.onPick(b.dataset.m));
   }
 
-  window.SR = { KEY, ZONAS, MESAS, HORAS, hhmm, aMin, h12, hoy, fechaBonita, load, save, activas, ocupadas, asignar, libres, crear, cambiar, mapa, sembrar };
-  sembrar();
+  window.SR = { KEY, ZONAS, MESAS, HORAS, hhmm, aMin, h12, hoy, fechaBonita, load, save, activas, ocupadas, asignar, libres, crear, cambiar, mapa, sembrar, vencer, tolerancia };
+  sembrar(); vencer(); setInterval(vencer, 30000);
 
   // ---------- Widget de la página ----------
   const w = document.getElementById('sr-widget');
