@@ -80,8 +80,8 @@ legend{font-weight:600;font-size:20px;padding:0;margin-bottom:12px}
 .doc blockquote{margin-top:34px;padding-top:26px;border-top:2px solid var(--linea);font:600 clamp(25px,2.4vw,32px)/1.22 BC}
 .doc cite{display:block;font:400 17px/1.5 B;color:var(--gris);margin-top:10px}
 /* fotos del doctor */
-.gal{padding-top:0}.gal .g{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(32px,6vw,88px);align-items:center}.gal .btn{margin-top:26px}
-.gal .p{display:grid;grid-template-columns:1fr 1fr;gap:20px}.gal img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.gal{padding-top:0}.gal .g{display:grid;gap:clamp(28px,4vw,48px)}.gal .btn{margin-top:26px}
+.gal .p{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.gal img,.gal video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
 /* tienda */
 .tienda{background:var(--rojo);color:#fff;padding-bottom:0}
 .tienda .intro{color:#fff}
@@ -104,9 +104,9 @@ footer{background:var(--petroleo);color:#fff;padding:34px 0}footer .w{display:fl
  .hero h1{font-size:clamp(40px,11.4vw,60px)}.hero p{font-size:17px;margin:10px 0 18px}
  .acc .btn{display:none}.acc>a:last-child{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:6px;background:#fff;color:var(--tinta);text-decoration:none}
  .intro{font-size:18px}
- .serv ul,.dos,.vacio,.cita .g,.doc .g,.gal .g,.vis .g,.uno .perro{grid-template-columns:1fr}.uno .perro .f{grid-row:auto}.uno .perro h3{font-size:34px}
+ .serv ul,.dos,.vacio,.cita .g,.doc .g,.vis .g,.uno .perro{grid-template-columns:1fr}.uno .perro .f{grid-row:auto}.uno .perro h3{font-size:34px}
  .nota{position:static;padding:22px}
- .gal .p{gap:10px}
+ .gal .p{grid-template-columns:1fr 1fr;gap:10px}
  .fotos{grid-template-columns:1fr 1fr;height:auto}.fotos div{aspect-ratio:1}.fotos div:first-child{grid-column:1/-1;aspect-ratio:4/3}
  .barra{display:grid;grid-template-columns:1fr auto;gap:10px;position:fixed;inset:auto 0 0;z-index:9;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--cal);border-top:1px solid var(--linea)}
  .barra .btn{min-height:50px}.barra .btn+.btn{background:var(--petroleo)}
@@ -148,7 +148,7 @@ footer{background:var(--petroleo);color:#fff;padding:34px 0}footer .w{display:fl
 <blockquote>«Esta veterinaria tiene buen servicio y asistencia personal de parte del Dr. Ambiorix. Un buen lugar para llevar nuestras mascotas.»<cite>Valentín Monero Santana, reseña en Google</cite></blockquote>
 <blockquote>«Excelente profesional. Muy buenas atenciones.»<cite>Carlos Rafael Abreu, reseña en Google</cite></blockquote></div></div></section>
 
-<section class="gal" id="fotos"><div class="w g"><div><h2>El doctor y los animales</h2><p class="intro">Perros, gatos y aves: escríbale y cuéntele qué tiene su mascota.</p><a class="btn" href="#cita">Pedir cita</a></div><div class="p"><img src="gato.webp" width="864" height="1152" loading="lazy" alt="El Dr. Ambiorix Marte con un gato blanco y negro"><img src="cachorro.webp" width="600" height="800" loading="lazy" alt="Cachorro yorkie mirando desde lo alto"></div></div></section>
+<section class="gal" id="fotos"><div class="w g"><div><h2>El doctor y los animales</h2><p class="intro">Perros, gatos y aves: escríbale y cuéntele qué tiene su mascota.</p><a class="btn" href="#cita">Pedir cita</a></div><div class="p"><img src="gato.webp" width="864" height="1152" loading="lazy" alt="El Dr. Ambiorix Marte con un gato blanco y negro"><img src="cachorro.webp" width="600" height="800" loading="lazy" alt="Cachorro yorkie mirando desde lo alto"><img src="mastin.webp" width="720" height="960" loading="lazy" alt="Perro grande color crema de pie en la grama"><video src="perros.mp4" poster="perros.webp" width="478" height="850" controls muted playsinline preload="none" aria-label="Video de dos perros jugando en el patio"></video></div></div></section>
 
 <section class="tienda" id="tienda"><div class="w"><h2>Peces, aves y todo para su mascota</h2><p class="intro">En el pet shop hay peces de colores, aves exóticas, champú, collares, correas y jaulas. Pase y escoja.</p></div>
 <div class="fotos"><div><img src="peces.webp" loading="lazy" width="1000" height="1071" alt="Peces naranjas y negros en una pecera"></div><div><img src="acuarios.webp" loading="lazy" width="1000" height="1071" alt="Peceras del pet shop"></div><div><img src="peluqueria.webp" loading="lazy" width="800" height="864" alt="Perrito negro después de su corte, frente a los champús"></div></div></section>
