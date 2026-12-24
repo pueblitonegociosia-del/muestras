@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-DO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#173a45">
+<title>Mis cachorros | Dr. Ambiorix</title><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png"><link rel="stylesheet" href="base.css">
+<style>
+body{font-size:19px;padding-bottom:110px}
+header{background:var(--petroleo);color:#fff;padding:20px}header>div,main{max-width:640px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;gap:16px}header h1{font-size:34px}header a{padding:10px 0}
+main{padding:24px 20px}
+label,.lab{display:block;font-weight:600;margin:22px 0 8px}
+input:not([type=radio]):not([type=file]),select{width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--linea);border-radius:6px;background:#fff;font-size:20px}
+input:focus,select:focus{border-color:var(--pared);outline:0}
+.btn{width:100%;min-height:60px;font-size:20px}.gris{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--linea)}
+@media(hover:hover){.gris:hover{background:#eceae2}}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.op input{position:absolute;opacity:0}.op{margin:0;position:relative}.op span{display:grid;place-items:center;min-height:56px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px var(--linea)}.op input:checked+span{background:var(--pared);color:#fff;box-shadow:none}.op input:focus-visible+span{outline:3px solid #f0b429}
+.foto{display:grid;place-items:center;aspect-ratio:4/3;border-radius:6px;background:#e3e6e0;overflow:hidden;cursor:pointer;margin:0;text-align:center;font-size:22px;position:relative}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto input{position:absolute;opacity:0}.foto:focus-within{outline:3px solid #f0b429}
+.item{display:grid;grid-template-columns:112px 1fr;gap:0 16px;background:#fff;border-radius:6px;padding:14px;margin-top:16px}
+.item img{width:112px;height:132px;object-fit:cover;border-radius:4px;background:#e3e6e0}.item h2{font-size:28px}.item p{line-height:1.4;color:var(--gris)}.item .es{font-weight:600;color:var(--tinta)}
+.item .a{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.item .btn{min-height:52px;font-size:18px;padding:8px}
+.item.vendido img{opacity:.45}
+.error{color:var(--rojo);font-weight:600;margin:16px 0 0}
+.aviso{position:fixed;inset:auto 16px 20px;max-width:608px;margin:auto;background:var(--petroleo);color:#fff;padding:16px 20px;border-radius:6px;font-weight:600;z-index:9}
+.fijo{position:fixed;inset:auto 0 0;padding:14px 20px;background:var(--cal);border-top:1px solid var(--linea)}.fijo .btn{max-width:600px;margin:auto;display:flex}
+</style></head><body>
+<header><div><h1>Mis cachorros</h1><a href="./">Ver página</a></div></header>
+<main>
+<form id="entrar"><p>Escriba su clave para publicar o quitar cachorros.</p><label for="clave">Clave</label><input id="clave" type="password" inputmode="numeric" autocomplete="current-password" required><p class="error" id="e1" role="alert" hidden></p><button class="btn" style="margin-top:20px">Entrar</button></form>
+<div id="casa" hidden><p id="cuenta"></p><div id="items"></div>
+<details style="margin-top:34px"><summary style="padding:12px 0;cursor:pointer">Horario y aviso</summary><form id="fdatos"><label for="d-aviso">Aviso arriba de la página (vacío = sin aviso)</label><input id="d-aviso" maxlength="90" placeholder="Cerrado el 25 de diciembre"><label for="d-semana">Lunes a viernes</label><input id="d-semana" maxlength="40" required><label for="d-sabado">Sábado</label><input id="d-sabado" maxlength="40" required><button class="btn gris" style="margin-top:18px">Guardar horario y aviso</button></form></details>
+<details><summary style="padding:12px 0;cursor:pointer">Cambiar mi clave</summary><form id="fclave"><label for="nueva">Clave nueva (6 a 10 números)</label><input id="nueva" inputmode="numeric" pattern="[0-9]{6,10}" autocomplete="new-password" required><button class="btn gris" style="margin-top:14px">Guardar clave</button></form></details>
+<div class="fijo"><button class="btn" id="nuevo">Poner un cachorro</button></div></div>
+<form id="ficha" hidden><label class="foto"><span id="ftxt">Toque aquí para<br>poner la foto</span><img id="prev" alt="" hidden><input type="file" id="foto" accept="image/*"></label>
+<label for="raza">Raza</label><input id="raza" list="razas" maxlength="40" autocomplete="off" required><datalist id="razas"><option>Yorkshire<option>Poodle<option>Shih Tzu<option>Chihuahua<option>Schnauzer<option>Pitbull<option>Pastor alemán<option>Rottweiler<option>Golden Retriever<option>Husky</datalist>
+<span class="lab">Sexo</span><div class="dos"><label class="op"><input type="radio" name="sexo" value="Macho" checked><span>Macho</span></label><label class="op"><input type="radio" name="sexo" value="Hembra"><span>Hembra</span></label></div>
+<label for="num">Edad</label><div class="dos"><input id="num" type="number" inputmode="numeric" min="1" max="60" required><select id="uni" aria-label="Semanas o meses"><option value="7">semanas</option><option value="30.44">meses</option></select></div>
+<label for="precio">Precio en pesos (vacío = Consultar)</label><input id="precio" inputmode="numeric" maxlength="9">
+<label for="nota">Algo más (opcional)</label><input id="nota" maxlength="90" placeholder="Vacunado y desparasitado">
+<p class="error" id="e2" role="alert" hidden></p><button class="btn" id="publicar" style="margin-top:26px">Publicar</button><button class="btn gris" type="button" id="cancelar" style="margin-top:12px">Cancelar</button></form>
+</main><div class="aviso" id="aviso" role="status" hidden></div>
+<script src="config.js"></script><script src="cachorros.js"></script><script src="panel.js"></script></body></html>
