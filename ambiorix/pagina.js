@@ -51,3 +51,4 @@ const mensaje = () => {
 const ver = () => $('#msg').textContent = mensaje(); ver();
 $('#fcita').oninput = ver;
 $('#fcita').onsubmit = e => { e.preventDefault(); window.open(waLink(mensaje()), '_blank', 'noopener'); };
+document.querySelectorAll('[data-serv]').forEach(a => a.onclick = () => { const i = document.querySelector(`input[name=servicio][value="${a.dataset.serv}"]`); if (i) { i.checked = true; ver(); } });

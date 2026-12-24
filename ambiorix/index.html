@@ -55,6 +55,11 @@ h2{font-size:clamp(42px,5.4vw,76px)}
 .vacio label{font-weight:600;display:block}.fila{display:flex;gap:10px;margin-top:8px}
 .campo{min-height:52px;border:2px solid var(--linea);border-radius:6px;background:#fff;padding:10px 14px;width:100%;min-width:0}
 .campo:focus{border-color:var(--pared);outline:0}
+/* servicios */
+.serv{padding-top:0}.serv ul{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,88px)}
+.serv a{display:block;padding:20px 0;border-top:2px solid var(--linea);text-decoration:none;height:100%}
+.serv b{display:block;font:800 32px/1.05 BC}.serv span{color:var(--gris)}
+@media(hover:hover){.serv a:hover b{color:var(--rojo)}}
 /* cita */
 .cita{background:var(--petroleo);color:#fff}
 .cita .g{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(36px,6vw,96px);align-items:start;margin-top:44px}
@@ -96,7 +101,7 @@ footer{background:var(--petroleo);color:#fff;padding:34px 0}footer .w{display:fl
  .hero h1{font-size:clamp(40px,11.4vw,60px)}.hero p{font-size:17px;margin:10px 0 18px}
  .acc .btn{display:none}.acc>a:last-child{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:6px;background:#fff;color:var(--tinta);text-decoration:none}
  .intro{font-size:18px}
- .dos,.vacio,.cita .g,.doc .g,.vis .g,.uno .perro{grid-template-columns:1fr}.uno .perro .f{grid-row:auto}.uno .perro h3{font-size:34px}
+ .serv ul,.dos,.vacio,.cita .g,.doc .g,.vis .g,.uno .perro{grid-template-columns:1fr}.uno .perro .f{grid-row:auto}.uno .perro h3{font-size:34px}
  .nota{position:static;padding:22px}
  .fotos{grid-template-columns:1fr 1fr;height:auto}.fotos div{aspect-ratio:1}.fotos div:first-child{grid-column:1/-1;aspect-ratio:4/3}
  .barra{display:grid;grid-template-columns:1fr auto;gap:10px;position:fixed;inset:auto 0 0;z-index:9;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--cal);border-top:1px solid var(--linea)}
@@ -109,7 +114,7 @@ footer{background:var(--petroleo);color:#fff;padding:34px 0}footer .w{display:fl
 <a class="salta" href="#cachorros">Saltar al contenido</a>
 <p class="avisa" id="aviso-doctor" role="status" hidden></p>
 <header class="top"><div class="w"><a class="marca" href="#">Dr. Ambiorix Marte<span>Pet Shop Veterinaria</span></a>
-<nav aria-label="Principal"><a href="#cachorros">Cachorros</a><a href="#cita">Pedir cita</a><a href="#doctor">El doctor</a><a href="#visita">Dónde estamos</a></nav></div></header>
+<nav aria-label="Principal"><a href="#cachorros">Cachorros</a><a href="#servicios">Servicios</a><a href="#cita">Pedir cita</a><a href="#doctor">El doctor</a><a href="#visita">Dónde estamos</a></nav></div></header>
 <main>
 <div class="hero"><div class="nombre" aria-hidden="true">AMBIORIX</div>
 <img class="perra" src="yorkie.webp" width="935" height="1500" alt="Yorkie con un lazo rosado, recién peluqueada en la veterinaria" fetchpriority="high">
@@ -123,10 +128,12 @@ footer{background:var(--petroleo);color:#fff;padding:34px 0}footer .w{display:fl
 <form id="aviso"><label for="raza">Raza que busca</label><div class="fila"><input class="campo" id="raza" maxlength="40" autocomplete="off" required><button class="btn">Avisarme</button></div></form></div></div>
 </div></section>
 
+<section class="serv" id="servicios"><div class="w"><h2>Servicios</h2><p class="intro">Toque el que necesita y pida su cita.</p><ul><li><a href="#cita" data-serv="Consulta"><b>Consulta</b><span>El doctor revisa a su mascota en persona.</span></a></li><li><a href="#cita" data-serv="Vacunas"><b>Vacunas</b><span>Ponga al día las de su mascota.</span></a></li><li><a href="#cita" data-serv="Cirugía"><b>Cirugía</b><span>Las hace el Dr. Ambiorix en el local.</span></a></li><li><a href="#cita" data-serv="Baño y peluquería"><b>Baño y peluquería</b><span>Baño, corte y lazo.</span></a></li><li><a href="#cita" data-serv="Microchip"><b>Microchip</b><span>Identificación permanente para su mascota.</span></a></li><li><a href="#cita" data-serv="Placa de identificación"><b>Placa de identificación</b><span>Para el collar de su mascota.</span></a></li><li><a href="#cita" data-serv="Guardería"><b>Guardería</b><span>La cuidamos mientras usted no está.</span></a></li></ul></div></section>
+
 <section class="cita" id="cita"><div class="w"><h2>Pida su cita en un minuto</h2>
 <form class="g" id="fcita"><div>
 <fieldset><legend>¿Quién viene?</legend><div class="ops" data-n="mascota" data-o="Perro|Gato|Ave|Otro"></div></fieldset>
-<fieldset><legend>¿Qué necesita?</legend><div class="ops" data-n="servicio" data-o="Consulta|Vacunas|Baño y peluquería|Cirugía|Microchip|Hotel canino|Placa de identificación"></div></fieldset>
+<fieldset><legend>¿Qué necesita?</legend><div class="ops" data-n="servicio" data-o="Consulta|Vacunas|Baño y peluquería|Cirugía|Microchip|Guardería|Placa de identificación"></div></fieldset>
 <fieldset><legend>¿Qué día le conviene?</legend><div class="ops" data-n="dia" id="dias"></div></fieldset></div>
 <div class="nota"><h3>Su mensaje</h3><p class="m" id="msg" aria-live="polite"></p>
 <label for="nom">Nombre de su mascota (opcional)</label><input class="campo" id="nom" maxlength="30" autocomplete="off">
@@ -141,7 +148,7 @@ footer{background:var(--petroleo);color:#fff;padding:34px 0}footer .w{display:fl
 <div class="fotos"><div><img src="peces.webp" loading="lazy" width="1000" height="1071" alt="Peces naranjas y negros en una pecera"></div><div><img src="acuarios.webp" loading="lazy" width="1000" height="1071" alt="Peceras del pet shop"></div><div><img src="peluqueria.webp" loading="lazy" width="800" height="864" alt="Perrito negro después de su corte, frente a los champús"></div></div></section>
 
 <section class="vis" id="visita"><div class="w g"><img src="fachada.webp" width="1500" height="843" loading="lazy" alt="Fachada azul de la veterinaria con su letrero">
-<div><h2>El local azul de la Silverio</h2><dl><div><dt>Lunes a viernes</dt><dd id="h-semana">8:00 a. m. a 6:00 p. m.</dd></div><div><dt>Sábado</dt><dd id="h-sabado">8:00 a. m. a 2:00 p. m.</dd></div><div><dt>Dirección</dt><dd>C. Manuel de Jesús Silverio #2, Hato Mayor</dd></div><div><dt>Teléfonos</dt><dd><a href="tel:+18097721052">809-772-1052</a><br><a href="tel:+18095532980">809-553-2980</a></dd></div></dl>
+<div><h2>Visítenos en Hato Mayor</h2><dl><div><dt>Lunes a viernes</dt><dd id="h-semana">8:00 a. m. a 6:00 p. m.</dd></div><div><dt>Sábado</dt><dd id="h-sabado">8:00 a. m. a 2:00 p. m.</dd></div><div><dt>Dirección</dt><dd>C. Manuel de Jesús Silverio #2, Hato Mayor</dd></div><div><dt>Teléfonos</dt><dd><a href="tel:+18097721052">809-772-1052</a><br><a href="tel:+18095532980">809-553-2980</a></dd></div></dl>
 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pet+Shop+Veterinaria+Dr.+Ambiorix+Marte+Hato+Mayor">Cómo llegar</a></div></div></section>
 </main>
 <footer><div class="w"><span>Pet Shop Veterinaria Dr. Ambiorix Marte</span><a href="https://www.instagram.com/drambiorixmarte/" target="_blank" rel="noopener">Instagram @drambiorixmarte</a><a href="panel.html" rel="nofollow">Entrada del doctor</a><span>Página por Pueblito Enterprises</span></div></footer>
