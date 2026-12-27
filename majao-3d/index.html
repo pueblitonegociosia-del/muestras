@@ -38,7 +38,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
 .fija{position:fixed;z-index:31;left:12px;bottom:12px;background:var(--caoba);color:var(--crema);font-size:13px;font-weight:600;border-radius:8px;padding:6px 10px}
 
 /* La historia: un solo escenario fijo de principio a fin */
-.historia{height:760vh;position:relative}
+.historia{height:230vh;height:230svh;position:relative}
 .escenario{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--maiz)}
 .letras{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:13svh;font:400 min(26.5vw,74svh)/.8 var(--gorda);color:var(--caoba);letter-spacing:-.02em;white-space:nowrap;user-select:none;will-change:transform,opacity}
 .sombra{position:absolute;left:0;top:0;width:100px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,18,10,.55),rgba(43,18,10,0));will-change:transform}
@@ -46,8 +46,8 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
 #lienzo:active{cursor:grabbing}
 #salsa,#quieta{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;pointer-events:none}
 .velo{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,6,3,.75),rgba(12,6,3,0) 55%)}
-.txt{position:absolute;opacity:0;transform:translateY(26px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.txt.on{opacity:1;transform:none;transition-delay:.12s}.txt.on a{pointer-events:auto}
+.txt{position:absolute;opacity:0;transform:translateY(26px);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.txt.on{opacity:1;transform:none;transition-delay:0s}.txt.on a{pointer-events:auto}
 .portada{left:var(--borde);right:var(--borde);bottom:7svh;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .portada h1{font-size:clamp(30px,3.3vw,52px);max-width:9.5em}
 .portada div{max-width:270px;text-align:right}.portada p{margin-bottom:16px;font-weight:600}
@@ -132,8 +132,6 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
     <div class="velo" id="velo"></div>
 
     <div class="txt portada on"><h1>Mofongo majado al momento, en Bávaro.</h1><div><p>Gíralo con el dedo o el ratón. Después ármalo a tu gusto.</p><a class="btn" href="#arma">Armar mi mofongo</a></div></div>
-    <div class="txt cap izq"><h2>Plátano verde, frito dos veces.</h2><p>Lo pelamos cuando entra tu orden. Por eso tarda 20 minutos, y por eso sabe así.</p></div>
-    <div class="txt cap der"><h2>Se maja a mano, en el pilón.</h2><p>Con ajo, chicharrón y un chin de caldo para que no quede seco.</p></div>
     <div class="txt cap izq"><h2>Arriba va lo que tú quieras.</h2><p>Camarones al ajillo, chicharrón, pollo a la plancha o vegetales.</p></div>
     <div class="txt cap izq"><h2>Y el mojo, en la mesa.</h2><p>Mantequilla, ajo y limón. Te lo servimos delante de ti.</p></div>
   </div>
@@ -296,22 +294,21 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
   function tomas(){
     const v = enVideo(), G = Math.PI * 2;
     T = movil ? [
-      { p: 0,   x: .5,  y: .475, h: .455, inc: .34, g: 0 }, { p: .1,  x: .5,  y: .475, h: .455, inc: .34, g: .45 },
-      { p: .23, x: .5,  y: .36, h: .46, inc: .14, g: .72 }, { p: .4,  x: .5,  y: .37, h: .54, inc: .5, g: 2.85 },
-      { p: .56, x: .5,  y: .39, h: .66, inc: .38, g: 5.95 }, { p: .68, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
+      { p: 0,  x: .5,  y: .475, h: .455, inc: .34, g: 0 }, { p: .5, x: .5, y: .39, h: .66, inc: .38, g: 5.95 }, { p: .76, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
     ] : [
-      { p: 0,   x: .5,  y: .58, h: .7, inc: .34, g: 0 }, { p: .1,  x: .5,  y: .58, h: .7, inc: .34, g: .45 },
-      { p: .23, x: .73, y: .58, h: .84, inc: .14, g: .72 }, { p: .4,  x: .23, y: .6, h: 1.08, inc: .5, g: 2.85 },
-      { p: .56, x: .76, y: .8, h: 1.35, inc: .4, g: 5.95 }, { p: .68, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
+      { p: 0,  x: .5,  y: .58, h: .7, inc: .34, g: 0 }, { p: .5, x: .76, y: .8, h: 1.35, inc: .4, g: 5.95 }, { p: .76, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
     ];
   }
-  const RANGOS = [[-1, .09], [.17, .31], [.345, .48], [.515, .63], [.76, 2]];
+  // Tres paradas: portada, plato de cerca y mojo. El scroll solo elige la parada; la animación corre sola y dura DUR segundos
+  const PARADAS = [0, .5, 1], DUR = .8, MOJO = 1;
+  let parada = 0, desde = 0, reloj = -9999;
   function medir(){
     W = esc.clientWidth; H = esc.clientHeight; movil = W < 760; video.style.objectPosition = $("quieta").style.objectPosition = ox() * 100 + "% 50%"; tomas();
     if (R){ R.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2) * nitidez); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
     leer();
   }
-  function leer(){ prog = lim(-hist.getBoundingClientRect().top / (hist.offsetHeight - H)); }
+  function leer(){ prog = lim(-hist.getBoundingClientRect().top / (hist.offsetHeight - H));
+    const k = prog < .16 ? 0 : prog < .55 ? 1 : 2; if (k !== parada){ parada = k; desde = vis; reloj = performance.now(); } }
   addEventListener("scroll", leer, { passive: true }); addEventListener("resize", medir);
 
   // El video se baja entero para poder moverlo cuadro a cuadro con el scroll
@@ -322,37 +319,39 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
   addEventListener("load", () => setTimeout(traer, 1500));
 
   const cA = new THREE.Color(0xf0b52e), cB = new THREE.Color(0x3a170c), cC = new THREE.Color(0x0b0604), c = new THREE.Color();
-  let antes = performance.now(), tv = 0;
+  let antes = performance.now();
   function cuadro(ahora){
     requestAnimationFrame(cuadro);
     const dt = Math.min((ahora - antes) / 1000, .05); antes = ahora;
     const caja = hist.getBoundingClientRect(); $("barra").classList.toggle("fuera", caja.bottom < 90);
-    $("barra").style.setProperty("--tinta", vis > .13 ? "#fff4dc" : "#2b120a"); if (caja.bottom < -50) return;
-    vis += (prog - vis) * (quieto ? 1 : 1 - Math.exp(-dt * 7));
+    $("barra").style.setProperty("--tinta", vis > .22 ? "#fff4dc" : "#2b120a"); if (caja.bottom < -50) return;
+    const av = quieto ? 1 : lim((ahora - reloj) / 1000 / DUR); vis = mez(desde, PARADAS[parada], 1 - Math.pow(1 - av, 3));
     let i = 0; while (i < T.length - 2 && vis > T[i + 1].p) i++;
-    const a = T[i], b = T[i + 1], t = paso(vis, a.p, b.p);
+    const a = T[i], b = T[i + 1], t = lim((vis - a.p) / (b.p - a.p));
     const x = mez(a.x, b.x, t), y = mez(a.y, b.y, t), h = mez(a.h, b.h, t);
     // Fondo: maíz → caoba → noche del restaurante
-    c.copy(cA).lerp(cB, paso(vis, .09, .17)).lerp(cC, paso(vis, .56, .67)); esc.style.backgroundColor = c.getStyle();
-    letras.style.transform = `translateY(${-paso(vis, .02, .17) * 60}svh) scale(${1 + paso(vis, 0, .17) * .25})`; letras.style.opacity = 1 - paso(vis, .09, .16);
-    const fv = paso(vis, .68, .73); $("quieta").style.opacity = fv;
-    video.style.opacity = videoListo ? fv : 0; velo.style.opacity = fv; lienzo.style.opacity = 1 - paso(fv, .5, 1); lienzo.style.pointerEvents = vis < .62 ? "auto" : "none";
-    if (videoListo){ const quiere = lim((vis - .71) / .25) * video.duration * .62; tv += (quiere - tv) * .25; if (Math.abs(video.currentTime - tv) > .02 && !video.seeking) video.currentTime = tv; }
-    txts.forEach((e, k) => e.classList.toggle("on", vis > RANGOS[k][0] && vis < RANGOS[k][1]));
+    c.copy(cA).lerp(cB, paso(vis, .1, .34)).lerp(cC, paso(vis, .52, .72)); esc.style.backgroundColor = c.getStyle();
+    letras.style.transform = `translateY(${-paso(vis, 0, .32) * 60}svh) scale(${1 + paso(vis, 0, .32) * .25})`; letras.style.opacity = 1 - paso(vis, .14, .32);
+    const fv = paso(vis, .72, .86); $("quieta").style.opacity = fv;
+    video.style.opacity = videoListo ? fv : 0; velo.style.opacity = fv; lienzo.style.opacity = 1 - paso(fv, .5, 1); lienzo.style.pointerEvents = vis < .6 ? "auto" : "none";
+    if (videoListo){ const fin = video.duration * .62;
+      if (parada === 2 && fv > .3){ if (video.paused && video.currentTime < fin - .05){ video.playbackRate = fin / MOJO; video.play().catch(() => {}); } if (video.currentTime >= fin && !video.paused) video.pause(); }
+      else if (!video.paused || video.currentTime > .01 && fv === 0){ video.pause(); video.currentTime = 0; } }
+    txts.forEach((e, k) => e.classList.toggle("on", k === parada && Math.abs(vis - PARADAS[k]) < .2));
     if (vis > .3) traer();
     // Pilón
-    if (asido === null){ gx += vel; vel *= .94; gx *= vis > .5 ? .9 : .995; }
+    if (asido === null){ gx += vel; vel *= .94; gx *= parada ? .9 : .995; }
     if (R && silla && fv < 1){
-      const flota = quieto ? 0 : Math.sin(ahora / 1100) * .006 * (1 - paso(vis, .56, .68));
+      const flota = quieto ? 0 : Math.sin(ahora / 1100) * .006 * (1 - paso(vis, .52, .74));
       pivote.scale.setScalar(h * ALTO); pivote.position.set((x - .5) * ALTO * cam.aspect, (.5 - y + flota) * ALTO, 0);
       pivote.rotation.set(mez(a.inc, b.inc, t), 0, 0);
-      silla.rotation.y = Math.PI + mez(a.g, b.g, t) + gx + (quieto ? 0 : Math.sin(ahora / 2600) * .22 * (1 - paso(vis, .02, .12)));
-      R.toneMappingExposure = mez(1, .66, paso(vis, .58, .68));
+      silla.rotation.y = Math.PI + mez(a.g, b.g, t) + gx + (quieto ? 0 : Math.sin(ahora / 2600) * .22 * (1 - paso(vis, .02, .2)));
+      R.toneMappingExposure = mez(1, .66, paso(vis, .54, .74));
       R.render(esc3, cam);
       // Si el teléfono va lento, baja un poco la nitidez hasta que vaya fluido
       vistos++; if (dt > .044) lentos++;
       if (vistos >= 45){ if (lentos > 30 && nitidez > .75){ nitidez *= .82; medir(); } vistos = lentos = 0; }
-      const sw = h * H * .8; sombra.style.transform = `translate(${x * W - sw / 2}px,${(y + h * .46) * H}px) scale(${sw / 100},${sw / 130})`; sombra.style.transformOrigin = "0 0"; sombra.style.opacity = 1 - paso(vis, .1, .18);
+      const sw = h * H * .8; sombra.style.transform = `translate(${x * W - sw / 2}px,${(y + h * .46) * H}px) scale(${sw / 100},${sw / 130})`; sombra.style.transformOrigin = "0 0"; sombra.style.opacity = 1 - paso(vis, .02, .2);
     }
   }
   medir(); requestAnimationFrame(cuadro);
