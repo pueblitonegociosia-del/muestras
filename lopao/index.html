@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-DO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LOPAO Beauty Care | Productos para el cabello en República Dominicana</title>
+<meta name="description" content="Shampoo, mascarilla, leave-in, Nutriblend, gotero de crecimiento y kits LOPAO. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#c4a39b"><meta property="og:type" content="website"><meta property="og:url" content="https://pueblitonegociosia-del.github.io/muestras/lopao/"><meta property="og:title" content="LOPAO Beauty Care"><meta property="og:description" content="Productos para el cabello. Arma tu pedido y envíalo por WhatsApp."><meta property="og:image" content="https://pueblitonegociosia-del.github.io/muestras/lopao/compartir.jpg"><link rel="icon" href="logo.webp"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<a class="salta" href="#productos">Ir a los productos</a>
+<p class="muestra" id="muestra">Muestra de diseño. Los precios son de ejemplo.</p>
+<header class="barra"><a href="#inicio" class="logo"><img src="logo.webp" width="632" height="480" alt="LOPAO Beauty Care"></a>
+<nav><a href="#productos">Productos</a><a href="#necesitas">¿Cuál necesito?</a><a href="#rutina">Rutina</a></nav>
+<button class="bolsa" data-abre aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2" /></svg><span>Mi pedido</span><b id="n" aria-live="polite">0</b></button></header>
+<main>
+<section class="portada" id="inicio"><img src="portada.webp" width="927" height="1238" alt="Mujer de espaldas con botellas de leave-in LOPAO sujetas en el recogido" fetchpriority="high">
+<div><h1>Tu cabello pide LOPAO.</h1><p>Hidratación, nutrición y crecimiento en una línea capilar dominicana. Arma tu pedido y recíbelo en la puerta de tu casa.</p>
+<p class="bot"><a class="btn" href="#productos">Ver productos</a><a class="btn claro" href="#necesitas">¿Cuál necesito?</a></p></div></section>
+<section class="tienda" id="productos"><h2>Productos y precios</h2><div class="rejilla" id="rejilla"></div></section>
+<section class="necesitas" id="necesitas"><div class="foto"><img src="repisa.webp" width="980" height="1226" loading="lazy" alt="Línea Hydranourish en una repisa de baño"></div>
+<div class="txt"><h2>¿Cómo está tu cabello?</h2><div class="ops" id="ops" role="group" aria-label="Cómo está tu cabello"></div><div id="reco" aria-live="polite"></div></div></section>
+<section class="rutina" id="rutina"><div class="txt"><h2>Una rutina, tres pasos</h2><ol>
+<li><h3>Lava</h3><p>Shampoo Nourishclean limpia y prepara el cabello.</p></li>
+<li><h3>Nutre</h3><p>Mascarilla Nutritiva suaviza y desenreda. Súmale Nutriblend si está maltratado.</p></li>
+<li><h3>Sella</h3><p>Leave-in protege del calor y controla el frizz.</p></li></ol>
+<button class="btn" id="combo">Agregar los tres pasos</button></div>
+<div class="foto"><img src="manos.webp" width="927" height="1238" loading="lazy" alt="Manos con shampoo, leave-in y mascarilla LOPAO"></div></section>
+<section class="ingre"><img src="ingredientes.webp" width="939" height="1238" loading="lazy" alt="Leave-in LOPAO con proteína láctea hidrolizada, aceite de semilla de algodón, vitamina E y aceite de oliva">
+<div><h2>Lo que lleva adentro se nota afuera</h2><p>El leave-in combina proteína láctea hidrolizada, vitamina E, aceite de semilla de algodón y aceite de oliva.</p>
+<blockquote>“El brillo es increíble y se siente TAN suave.”<cite>@ismeniapereyra, en Instagram</cite></blockquote>
+<button class="btn" data-ver="leavein">Ver el leave-in</button></div></section>
+</main>
+<footer><img src="logo.webp" width="632" height="480" alt="" loading="lazy"><p>Healthy hair, always.</p><p><a id="wa" href="#" target="_blank" rel="noopener">WhatsApp 849-530-0847</a><a href="https://www.instagram.com/lopaobeautycare/" target="_blank" rel="noopener">Instagram @lopaobeautycare</a></p><small>Página por Pueblito Enterprises</small></footer>
+<button class="flota" id="flota" data-abre hidden></button>
+<dialog id="ficha" aria-label="Detalle del producto"></dialog>
+<dialog id="pedido" aria-labelledby="tp"><form method="dialog" class="cab"><h2 id="tp">Mi pedido</h2><button class="x" aria-label="Cerrar">×</button></form>
+<div id="lista"></div>
+<form id="datos" novalidate><fieldset><legend>¿Para cuándo lo quieres?</legend><div class="seg"><label><input type="radio" name="cuando" value="pronto" checked><span>Lo antes posible</span></label><label><input type="radio" name="cuando" value="fecha"><span>Escoger día</span></label></div>
+<div id="dia" class="dos" hidden><label>Día<input type="date" id="fecha"></label><label>Hora<select id="hora"><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label></div></fieldset>
+<fieldset><legend>¿Cómo lo recibes?</legend><div class="seg"><label><input type="radio" name="modo" value="Envío" checked><span>Envío</span></label><label><input type="radio" name="modo" value="Lo paso a buscar"><span>Lo paso a buscar</span></label></div></fieldset>
+<label>Tu nombre<input id="nombre" autocomplete="name"></label><p class="err" id="e1" hidden>Escribe tu nombre.</p>
+<label id="ldir">Sector y ciudad<input id="dir" autocomplete="address-level2"></label><p class="err" id="e2" hidden>Escribe a dónde lo enviamos.</p>
+<label>Nota (opcional)<input id="nota"></label>
+<div class="tot"><span>Total<small id="envio">El envío se confirma por WhatsApp</small></span><b id="total"></b></div>
+<button class="btn wa" type="submit">Enviar pedido por WhatsApp</button></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="productos.js"></script><script src="pagina.js"></script></body></html>
