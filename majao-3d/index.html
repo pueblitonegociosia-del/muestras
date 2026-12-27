@@ -101,10 +101,11 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
   .cap h2{font-size:46px}.cap p{margin-top:12px}
   .velo{background:linear-gradient(0deg,rgba(12,6,3,.88),rgba(12,6,3,0) 55%)}
   .arma .cuadro,.ven .cuadro{grid-template-columns:minmax(0,1fr)}
-  .plato{position:static}.plato .foto{max-height:46svh}
+  .plato{position:static}.plato .foto{max-height:34svh}.plato p{min-height:0}.arma{padding-top:36px}.arma .cuadro{gap:22px}
+  .fija{transition:opacity .2s ease}.fuera~.fija{opacity:0;pointer-events:none}
   .pie-arma .btn{width:100%}
 }
-@media(max-width:380px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.ops{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .llega{margin:auto;width:min(440px,calc(100vw - 40px));border:0;border-radius:20px;padding:30px;background:var(--crema);color:var(--caoba)}
 .llega::backdrop{background:rgba(20,8,4,.6)}
@@ -293,8 +294,11 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
   let T = [];
   function tomas(){
     const v = enVideo(), G = Math.PI * 2;
+    // En teléfono el pilón ocupa solo el hueco libre entre lo de arriba y el texto, sea cual sea el alto de la pantalla
+    const cabe = (arriba, abajo, max) => { const h = Math.min((abajo - arriba) / 1.1 / H, max, W * .96 / (.8 * H)); return { x: .5, y: abajo / H - .59 * h, h }; };
+    const hero = movil && cabe(.13 * H + .212 * W - 8, txts[0].offsetTop - 8, .5), cerca = movil && cabe(78, txts[1].offsetTop - 8, .7);
     T = movil ? [
-      { p: 0,  x: .5,  y: .475, h: .455, inc: .34, g: 0 }, { p: .5, x: .5, y: .39, h: .66, inc: .38, g: 5.95 }, { p: .76, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
+      { p: 0, ...hero, inc: .34, g: 0 }, { p: .5, ...cerca, inc: .38, g: 5.95 }, { p: .76, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
     ] : [
       { p: 0,  x: .5,  y: .58, h: .7, inc: .34, g: 0 }, { p: .5, x: .76, y: .8, h: 1.35, inc: .4, g: 5.95 }, { p: .76, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
     ];
@@ -354,7 +358,7 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
       const sw = h * H * .8; sombra.style.transform = `translate(${x * W - sw / 2}px,${(y + h * .46) * H}px) scale(${sw / 100},${sw / 130})`; sombra.style.transformOrigin = "0 0"; sombra.style.opacity = 1 - paso(vis, .02, .2);
     }
   }
-  medir(); requestAnimationFrame(cuadro);
+  medir(); document.fonts?.ready.then(medir); requestAnimationFrame(cuadro);
 }
 </script>
 </body>
