@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majao · mofongo en Bávaro</title>
+<meta name="claude:search" content="Página de muestra en 3D para un restaurante de mofongo. Un pilón de mofongo en 3D gira mientras bajas y se convierte en un video de la salsa cayendo; después armas tu mofongo, ves el precio y lo pides por WhatsApp. Amarillo plátano y caoba, letras gordas. Showroom digital, web 3D, configurador de platos.">
+<meta name="description" content="Mofongo majado al momento en Bávaro. Ármalo a tu gusto, mira el precio y pídelo por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f0b52e">
+<style>
+@font-face{font-family:"Bagel Fat One";src:url(BagelFatOne.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(Figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--maiz:#f0b52e;--caoba:#2b120a;--crema:#fff4dc;--verde:#2f6b2a;--borde:clamp(20px,5vw,72px);--gorda:"Bagel Fat One","Arial Rounded MT Bold",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{color-scheme:light;-webkit-tap-highlight-color:rgba(43,18,10,.15)}
+body{font:500 18px/1.5 Figtree,system-ui,sans-serif;background:var(--maiz);color:var(--caoba);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a,button,label{touch-action:manipulation}
+h1,h2,h3{font-weight:400;font-family:var(--gorda);line-height:.98;text-wrap:balance}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;background:var(--verde);color:#fff;font:700 17px/1.1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .2s ease}
+.btn:hover{background:#245620;transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px}
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px var(--borde);color:var(--tinta,var(--caoba));transition:color .4s,transform .3s ease}
+header.fuera{transform:translateY(-110%)}header.fuera:focus-within{transform:none}
+header .nom{font:400 26px/1 var(--gorda);color:inherit;text-decoration:none}
+header nav{display:flex;gap:26px;align-items:center}
+header nav a:not(.btn){color:inherit;font-weight:700;font-size:16px;text-decoration:none;padding:10px 0}
+header nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+header .btn{min-height:46px;padding:0 20px;font-size:16px}
+.fija{position:fixed;z-index:31;left:12px;bottom:12px;background:var(--caoba);color:var(--crema);font-size:13px;font-weight:600;border-radius:8px;padding:6px 10px}
+
+/* La historia: un solo escenario fijo de principio a fin */
+.historia{height:760vh;position:relative}
+.escenario{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--maiz)}
+.letras{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:13svh;font:400 min(26.5vw,74svh)/.8 var(--gorda);color:var(--caoba);letter-spacing:-.02em;white-space:nowrap;user-select:none;will-change:transform,opacity}
+.sombra{position:absolute;left:0;top:0;width:100px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,18,10,.55),rgba(43,18,10,0));will-change:transform}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#lienzo:active{cursor:grabbing}
+#salsa,#quieta{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;pointer-events:none}
+.velo{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,6,3,.75),rgba(12,6,3,0) 55%)}
+.txt{position:absolute;opacity:0;transform:translateY(26px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.txt.on{opacity:1;transform:none;transition-delay:.12s}.txt.on a{pointer-events:auto}
+.portada{left:var(--borde);right:var(--borde);bottom:7svh;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.portada h1{font-size:clamp(30px,3.3vw,52px);max-width:9.5em}
+.portada div{max-width:270px;text-align:right}.portada p{margin-bottom:16px;font-weight:600}
+.cap{top:50%;translate:0 -50%;width:min(480px,40vw);color:var(--crema)}
+.cap.izq{left:var(--borde)}.cap.der{right:var(--borde)}
+.cap h2{font-size:clamp(40px,5vw,84px)}
+.cap p{margin-top:18px;font-size:clamp(17px,1.4vw,21px);max-width:30ch}
+.respaldo{display:none}
+.sin3d #lienzo,.sin3d .sombra{display:none}
+.sin3d .respaldo{display:block;position:absolute;left:50%;bottom:0;translate:-50% 0;height:74svh;width:auto}
+
+/* Arma tu mofongo */
+.arma{position:relative;background:var(--maiz);padding:clamp(80px,12vh,130px) var(--borde)}
+.arma .cuadro{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,80px);align-items:start}
+.plato{position:sticky;top:90px;text-align:center}
+.plato .foto{position:relative;aspect-ratio:1;max-height:74svh;margin:auto}
+.plato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(-26px) rotate(-3deg) scale(.97);transition:opacity .22s ease,transform .5s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 24px 22px rgba(43,18,10,.32))}
+.plato img.on{opacity:1;transform:none}
+.plato p{font-weight:700;min-height:3em;max-width:34ch;margin:8px auto 0}
+.arma h2{font-size:clamp(44px,5.4vw,84px)}
+.arma fieldset{border:0;margin-top:30px}
+.arma legend{font-weight:800;font-size:19px;margin-bottom:12px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op{position:relative;display:block}
+.op input{position:absolute;opacity:0;inset:0}
+.op span{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:56px;padding:8px 16px;border:2px solid rgba(43,18,10,.28);border-radius:14px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.op span small{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.op span:hover{border-color:var(--caoba)}
+.op input:checked+span{background:var(--caoba);border-color:var(--caoba);color:var(--crema)}
+.op input:focus-visible+span{outline:3px solid var(--verde);outline-offset:3px}
+.pie-arma{margin-top:34px;border-top:3px solid var(--caoba);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.total{font:400 clamp(40px,4vw,60px)/1 var(--gorda);font-variant-numeric:tabular-nums}
+.cant{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}
+.cant button{width:46px;height:46px;border-radius:12px;border:2px solid var(--caoba);background:none;color:inherit;font:800 24px/1 Figtree,sans-serif;cursor:pointer}
+.cant button:hover{background:var(--caoba);color:var(--crema)}
+.cant output{min-width:34px;text-align:center}
+
+.ven{background:var(--caoba);color:var(--crema);padding:clamp(72px,11vh,120px) var(--borde) 90px}
+.ven .cuadro{max-width:1320px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+.ven h2{font-size:clamp(48px,7.4vw,120px);color:var(--maiz)}
+.ven dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px}.ven dt{font-weight:800}
+.ven .btn{margin-top:26px;background:var(--maiz);color:var(--caoba)}.ven .btn:hover{background:#ffc94d}
+.ven footer{max-width:1320px;margin:64px auto 0;font-size:14px;opacity:.7}
+
+@media(max-width:760px){
+  header nav a:not(.btn){display:none}
+  .letras{font-size:26.5vw;padding-top:13svh}
+  .portada{flex-direction:column;align-items:stretch;gap:14px;bottom:62px}
+  .portada h1{font-size:33px;max-width:none}.portada div{max-width:none;text-align:left}.portada p{display:none}.portada .btn{width:100%}
+  .cap,.cap.der,.cap.izq{left:var(--borde);right:var(--borde);width:auto;top:auto;bottom:64px;translate:none}
+  .cap h2{font-size:46px}.cap p{margin-top:12px}
+  .velo{background:linear-gradient(0deg,rgba(12,6,3,.88),rgba(12,6,3,0) 55%)}
+  .arma .cuadro,.ven .cuadro{grid-template-columns:minmax(0,1fr)}
+  .plato{position:static}.plato .foto{max-height:46svh}
+  .pie-arma .btn{width:100%}
+}
+@media(max-width:380px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.llega{margin:auto;width:min(440px,calc(100vw - 40px));border:0;border-radius:20px;padding:30px;background:var(--crema);color:var(--caoba)}
+.llega::backdrop{background:rgba(20,8,4,.6)}
+.llega h2{font-size:32px}.llega .btn{width:100%;margin-top:22px}
+.llega .globo{margin:18px 0;padding:14px 16px;border-radius:14px 14px 4px 14px;background:#d8f5c6;color:#16240f}
+</style>
+</head>
+<body>
+<a class="salto" href="#arma">Ir a armar tu mofongo</a>
+<header id="barra">
+  <a class="nom" href="#inicio">Majao</a>
+  <nav aria-label="Principal"><a href="#arma">Precios</a><a href="#ven">Cómo llegar</a><a class="btn" href="#arma">Pedir</a></nav>
+</header>
+<div class="fija">Página de muestra · Pueblito Enterprises</div>
+
+<main id="inicio">
+<section class="historia" id="historia" aria-label="El mofongo de Majao">
+  <div class="escenario" id="escenario">
+    <div class="letras" id="letras" aria-hidden="true">MAJAO</div>
+    <img class="respaldo" src="camarones.webp" alt="Pilón de mofongo con camarones">
+    <div class="sombra" id="sombra"></div>
+    <canvas id="lienzo" role="img" aria-label="Pilón de mofongo con camarones en 3D. Arrástralo para girarlo."></canvas>
+    <img id="quieta" src="escena.jpg" alt="" loading="lazy">
+    <video id="salsa" muted playsinline preload="none" aria-label="Mojo de ajo cayendo sobre el mofongo"></video>
+    <div class="velo" id="velo"></div>
+
+    <div class="txt portada on"><h1>Mofongo majado al momento, en Bávaro.</h1><div><p>Gíralo con el dedo o el ratón. Después ármalo a tu gusto.</p><a class="btn" href="#arma">Armar mi mofongo</a></div></div>
+    <div class="txt cap izq"><h2>Plátano verde, frito dos veces.</h2><p>Lo pelamos cuando entra tu orden. Por eso tarda 20 minutos, y por eso sabe así.</p></div>
+    <div class="txt cap der"><h2>Se maja a mano, en el pilón.</h2><p>Con ajo, chicharrón y un chin de caldo para que no quede seco.</p></div>
+    <div class="txt cap izq"><h2>Arriba va lo que tú quieras.</h2><p>Camarones al ajillo, chicharrón, pollo a la plancha o vegetales.</p></div>
+    <div class="txt cap izq"><h2>Y el mojo, en la mesa.</h2><p>Mantequilla, ajo y limón. Te lo servimos delante de ti.</p></div>
+  </div>
+</section>
+
+<section class="arma" id="arma">
+  <form class="cuadro" id="form">
+    <div class="plato"><div class="foto" id="fotos"></div><p id="dice" aria-live="polite"></p></div>
+    <div>
+      <h2>Arma el tuyo</h2>
+      <fieldset><legend>¿De qué lo majamos?</legend><div class="ops" id="o-base"></div></fieldset>
+      <fieldset><legend>¿Qué le ponemos arriba?</legend><div class="ops" id="o-arriba"></div></fieldset>
+      <fieldset><legend>¿Algo al lado?</legend><div class="ops" id="o-lado"></div></fieldset>
+      <div class="pie-arma">
+        <div class="total" id="total" aria-live="polite"></div>
+        <div class="cant"><button type="button" data-c="-1" aria-label="Quitar uno">−</button><output id="cant" aria-label="Cantidad">1</output><button type="button" data-c="1" aria-label="Agregar uno">+</button></div>
+        <button type="button" class="btn" id="pedir">Pedir por WhatsApp</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="ven" id="ven">
+  <div class="cuadro">
+    <h2>Ven con hambre.</h2>
+    <div><dl><dt>Dónde</dt><dd>Avenida Barceló, Bávaro</dd><dt>Martes a jueves</dt><dd>11:30 am a 10:00 pm</dd><dt>Viernes a domingo</dt><dd>11:30 am a 11:30 pm</dd><dt>Lunes</dt><dd>Cerrado</dd></dl>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+Barcelo+Bavaro">Abrir en Google Maps</a></div>
+  </div>
+  <footer>Restaurante inventado: nombre, precios y horario son de ejemplo. Imágenes, video y modelo 3D creados con IA. Hecho por Pueblito Enterprises.</footer>
+</section>
+</main>
+<dialog class="llega" id="llega" aria-labelledby="llega-t">
+  <h2 id="llega-t">Así te llega el pedido</h2>
+  <p class="globo" id="globo"></p>
+  <p>Esta página es una muestra. En la de tu restaurante, este botón abre tu WhatsApp con el pedido ya escrito.</p>
+  <form method="dialog"><button class="btn">Seguir viendo</button></form>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script>
+{
+  // ---------- Arma tu mofongo (funciona aunque el 3D no cargue) ----------
+  const $ = i => document.getElementById(i);
+  const BASE = [["verde","Plátano verde",0],["maduro","Plátano maduro",0],["yuca","Yuca",30],["trifongo","Trifongo",60]];
+  const ARRIBA = [["camarones","Camarones",695],["chicharron","Chicharrón",495],["pollo","Pollo",450],["vegetales","Vegetales",395]];
+  const LADO = [["queso","Queso frito",95],["aguacate","Aguacate",75],["mojo","Mojo extra",50],["ensalada","Ensalada",85]];
+  const pesos = n => "RD$" + n.toLocaleString("en-US");
+  const pinta = (id, tipo, lista, mas) => $(id).innerHTML = lista.map(([v, n, p], i) => `<label class="op"><input type="${tipo}" name="${id}" value="${v}"${tipo === "radio" && !i ? " checked" : ""}><span>${n}<small>${p ? (mas ? "+" : "") + pesos(p) : ""}</small></span></label>`).join("");
+  pinta("o-base", "radio", BASE, 1); pinta("o-arriba", "radio", ARRIBA, 0); pinta("o-lado", "checkbox", LADO, 1);
+  $("fotos").innerHTML = ARRIBA.map(([v, n]) => `<img id="f-${v}" src="${v}.webp" alt="Mofongo en pilón con ${n.toLowerCase()}" width="1000" height="1000" loading="lazy">`).join("");
+  let cant = 1;
+  const de = (l, v) => l.find(x => x[0] === v);
+  function cuenta(){
+    const b = de(BASE, document.querySelector("[name=o-base]:checked").value), a = de(ARRIBA, document.querySelector("[name=o-arriba]:checked").value);
+    const l = [...document.querySelectorAll("[name=o-lado]:checked")].map(x => de(LADO, x.value));
+    const t = (b[2] + a[2] + l.reduce((s, x) => s + x[2], 0)) * cant;
+    ARRIBA.forEach(([v]) => $("f-" + v).classList.toggle("on", v === a[0]));
+    const frase = `${cant > 1 ? cant + " mofongos" : "Mofongo"} de ${b[1].toLowerCase()} con ${a[1].toLowerCase()}${l.length ? " y al lado " + l.map(x => x[1].toLowerCase()).join(", ") : ""}`;
+    $("dice").textContent = frase + "."; $("total").textContent = pesos(t); $("cant").textContent = cant;
+    $("globo").textContent = `Hola, quiero ${cant > 1 ? "" : "un "}${frase.charAt(0).toLowerCase() + frase.slice(1)}. Total: ${pesos(t)}.`;
+  }
+  $("pedir").addEventListener("click", () => $("llega").showModal());
+  $("form").addEventListener("change", cuenta);
+  $("form").addEventListener("submit", e => e.preventDefault());
+  document.querySelector(".cant").addEventListener("click", e => { const c = e.target.dataset.c; if (c){ cant = Math.min(20, Math.max(1, cant + +c)); cuenta(); } });
+  cuenta();
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "./GLTFLoader.js";
+import { RoomEnvironment } from "./RoomEnvironment.js";
+{
+  const $ = i => document.getElementById(i), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hist = $("historia"), esc = $("escenario"), lienzo = $("lienzo"), video = $("salsa"), letras = $("letras"), sombra = $("sombra"), velo = $("velo");
+  const txts = [...esc.querySelectorAll(".txt")];
+  let W = 1, H = 1, movil = false, prog = 0, vis = 0, silla = null, videoListo = false;
+  const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), paso = (x, a, b) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mez = (a, b, t) => a + (b - a) * t;
+
+  // ---------- 3D ----------
+  let R = null, cam, esc3, pivote;
+  const FOV = 26, D = 5, ALTO = 2 * D * Math.tan(FOV * Math.PI / 360);
+  try {
+    R = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: "high-performance" });
+    R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.12;
+    esc3 = new THREE.Scene(); cam = new THREE.PerspectiveCamera(FOV, 1, .1, 30); cam.position.z = D;
+    esc3.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; esc3.environmentIntensity = .62;
+    const sol = new THREE.DirectionalLight(0xffe6c4, 1.7); sol.position.set(3, 4, 4); esc3.add(sol);
+    const filo = new THREE.DirectionalLight(0xffb060, 1.6); filo.position.set(-4, 2, -3); esc3.add(filo);
+    pivote = new THREE.Group(); esc3.add(pivote);
+    // La foto original se proyecta sobre el modelo (cámara calculada en fuente/alinear.py): por delante se ve igual que la foto
+    const foto = new THREE.TextureLoader().load("camarones.webp"); foto.colorSpace = THREE.SRGBColorSpace; foto.anisotropy = 8;
+    const proyectar = m => { m.onBeforeCompile = sh => { sh.uniforms.uFoto = { value: foto };
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP; varying vec3 vNo;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position; vNo = normal;");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+        uniform sampler2D uFoto; varying vec3 vP; varying vec3 vNo;
+        vec4 deFoto(vec3 P, vec3 No){ const float yaw=-.023, pit=.3696, d=5.4088, f=4.0624;
+          vec3 Z=vec3(sin(yaw)*cos(pit),sin(pit),-cos(yaw)*cos(pit)), r=normalize(cross(vec3(0.,1.,0.),Z)), u=cross(Z,r), Q=P-Z*d; float dep=-dot(Q,Z);
+          vec2 t=vec2(f*dot(Q,r)/dep+.4991, 1.-(.4963-f*dot(Q,u)/dep)); vec4 c=texture2D(uFoto,t);
+          return vec4(c.rgb, smoothstep(.12,.5,dot(No,Z))*smoothstep(.9,1.,c.a)); }`)
+        .replace("#include <map_fragment>", `#include <map_fragment>
+        { vec3 No=normalize(vNo); vec4 a=deFoto(vP,No), b=deFoto(vec3(-vP.x,vP.y,-vP.z),vec3(-No.x,No.y,-No.z));
+          float g=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec3 base=max(mix(vec3(g),diffuseColor.rgb,1.15)*vec3(1.12,1.,.8),0.);
+          diffuseColor.rgb=mix(mix(base,b.rgb,b.a),a.rgb,a.a); }`); }; };
+    new GLTFLoader().load("pilon.glb", g => { silla = g.scene; silla.traverse(o => { if (o.isMesh){ o.material.metalness = 0; o.material.metalnessMap = null; const an = R.capabilities.getMaxAnisotropy(); if (o.material.map) o.material.map.anisotropy = an; proyectar(o.material); } }); pivote.add(silla); },
+      undefined, () => document.body.classList.add("sin3d"));
+  } catch (e) { R = null; document.body.classList.add("sin3d"); }
+
+  // Girar con el dedo o el ratón, con inercia
+  let gx = 0, vel = 0, asido = null;
+  lienzo.addEventListener("pointerdown", e => { asido = e.clientX; lienzo.setPointerCapture(e.pointerId); });
+  lienzo.addEventListener("pointermove", e => { if (asido === null) return; vel = (e.clientX - asido) * .009; gx += vel; asido = e.clientX; });
+  ["pointerup", "pointercancel"].forEach(n => lienzo.addEventListener(n, () => asido = null));
+
+  // Dónde queda el pilón dentro del video, para que el 3D caiga justo encima
+  const ox = () => movil ? .73 : .5;
+  function enVideo(){ const s = Math.max(W / 16, H / 9), vw = 16 * s, vh = 9 * s;
+    return { x: ((W - vw) * ox() + vw * .671) / W, y: ((H - vh) * .5 + vh * .6) / H, h: vh * .625 / H }; }
+
+  // Tomas: p = momento de la historia; x,y = centro en pantalla; h = alto (1 = toda la pantalla); inc = inclinación; g = giro
+  let T = [];
+  function tomas(){
+    const v = enVideo(), G = Math.PI * 2;
+    T = movil ? [
+      { p: 0,   x: .5,  y: .475, h: .455, inc: .34, g: 0 }, { p: .1,  x: .5,  y: .475, h: .455, inc: .34, g: .45 },
+      { p: .23, x: .5,  y: .36, h: .46, inc: .14, g: .72 }, { p: .4,  x: .5,  y: .37, h: .54, inc: .5, g: 2.85 },
+      { p: .56, x: .5,  y: .39, h: .66, inc: .38, g: 5.95 }, { p: .68, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
+    ] : [
+      { p: 0,   x: .5,  y: .58, h: .7, inc: .34, g: 0 }, { p: .1,  x: .5,  y: .58, h: .7, inc: .34, g: .45 },
+      { p: .23, x: .73, y: .58, h: .84, inc: .14, g: .72 }, { p: .4,  x: .23, y: .6, h: 1.08, inc: .5, g: 2.85 },
+      { p: .56, x: .76, y: .8, h: 1.35, inc: .4, g: 5.95 }, { p: .68, ...v, inc: .2, g: G }, { p: 1, ...v, inc: .2, g: G }
+    ];
+  }
+  const RANGOS = [[-1, .09], [.17, .31], [.345, .48], [.515, .63], [.76, 2]];
+  function medir(){
+    W = esc.clientWidth; H = esc.clientHeight; movil = W < 760; video.style.objectPosition = $("quieta").style.objectPosition = ox() * 100 + "% 50%"; tomas();
+    if (R){ R.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+    leer();
+  }
+  function leer(){ prog = lim(-hist.getBoundingClientRect().top / (hist.offsetHeight - H)); }
+  addEventListener("scroll", leer, { passive: true }); addEventListener("resize", medir);
+
+  // El video se baja entero para poder moverlo cuadro a cuadro con el scroll
+  let pedido = false;
+  function traer(){ if (pedido) return; pedido = true;
+    const src = video.canPlayType("mp4") ? "salsa.mp4" : "salsa.webm";
+    fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { video.src = URL.createObjectURL(b); video.addEventListener("loadeddata", () => videoListo = true, { once: true }); video.load(); }).catch(() => {}); }
+  addEventListener("load", () => setTimeout(traer, 1500));
+
+  const cA = new THREE.Color(0xf0b52e), cB = new THREE.Color(0x3a170c), cC = new THREE.Color(0x0b0604), c = new THREE.Color();
+  let antes = performance.now(), tv = 0;
+  function cuadro(ahora){
+    requestAnimationFrame(cuadro);
+    const dt = Math.min((ahora - antes) / 1000, .05); antes = ahora;
+    const caja = hist.getBoundingClientRect(); $("barra").classList.toggle("fuera", caja.bottom < 90);
+    $("barra").style.setProperty("--tinta", vis > .13 ? "#fff4dc" : "#2b120a"); if (caja.bottom < -50) return;
+    vis += (prog - vis) * (quieto ? 1 : 1 - Math.exp(-dt * 7));
+    let i = 0; while (i < T.length - 2 && vis > T[i + 1].p) i++;
+    const a = T[i], b = T[i + 1], t = paso(vis, a.p, b.p);
+    const x = mez(a.x, b.x, t), y = mez(a.y, b.y, t), h = mez(a.h, b.h, t);
+    // Fondo: maíz → caoba → noche del restaurante
+    c.copy(cA).lerp(cB, paso(vis, .09, .17)).lerp(cC, paso(vis, .56, .67)); esc.style.backgroundColor = c.getStyle();
+    letras.style.transform = `translateY(${-paso(vis, .02, .17) * 60}svh) scale(${1 + paso(vis, 0, .17) * .25})`; letras.style.opacity = 1 - paso(vis, .09, .16);
+    const fv = paso(vis, .68, .73); $("quieta").style.opacity = fv;
+    video.style.opacity = videoListo ? fv : 0; velo.style.opacity = fv; lienzo.style.opacity = 1 - paso(fv, .5, 1); lienzo.style.pointerEvents = vis < .62 ? "auto" : "none";
+    if (videoListo){ const quiere = lim((vis - .71) / .25) * video.duration * .62; tv += (quiere - tv) * .25; if (Math.abs(video.currentTime - tv) > .02 && !video.seeking) video.currentTime = tv; }
+    txts.forEach((e, k) => e.classList.toggle("on", vis > RANGOS[k][0] && vis < RANGOS[k][1]));
+    if (vis > .3) traer();
+    // Pilón
+    if (asido === null){ gx += vel; vel *= .94; gx *= vis > .5 ? .9 : .995; }
+    if (R && silla && fv < 1){
+      const flota = quieto ? 0 : Math.sin(ahora / 1100) * .006 * (1 - paso(vis, .56, .68));
+      pivote.scale.setScalar(h * ALTO); pivote.position.set((x - .5) * ALTO * cam.aspect, (.5 - y + flota) * ALTO, 0);
+      pivote.rotation.set(mez(a.inc, b.inc, t), 0, 0);
+      silla.rotation.y = Math.PI + mez(a.g, b.g, t) + gx + (quieto ? 0 : Math.sin(ahora / 2600) * .22 * (1 - paso(vis, .02, .12)));
+      R.toneMappingExposure = mez(1.12, .72, paso(vis, .58, .68));
+      R.render(esc3, cam);
+      const sw = h * H * .8; sombra.style.transform = `translate(${x * W - sw / 2}px,${(y + h * .46) * H}px) scale(${sw / 100},${sw / 130})`; sombra.style.transformOrigin = "0 0"; sombra.style.opacity = 1 - paso(vis, .1, .18);
+    }
+  }
+  medir(); requestAnimationFrame(cuadro);
+}
+</script>
+</body>
+</html>
