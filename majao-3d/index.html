@@ -15,6 +15,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f0b52e">
+<link rel="preload" href="primera.webp" as="image" type="image/webp" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<link rel="modulepreload" href="three.module.min.js">
+<link rel="modulepreload" href="GLTFLoader.js">
+<link rel="modulepreload" href="BufferGeometryUtils.js">
+<link rel="modulepreload" href="meshopt_decoder.module.js">
+<link rel="modulepreload" href="RoomEnvironment.js">
 <style>
 @font-face{font-family:"Bagel Fat One";src:url(BagelFatOne.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(Figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -55,9 +62,10 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
 .cap.izq{left:var(--borde)}.cap.der{right:var(--borde)}
 .cap h2{font-size:clamp(40px,5vw,84px)}
 .cap p{margin-top:18px;font-size:clamp(17px,1.4vw,21px);max-width:30ch}
-.respaldo{display:none}
-.sin3d #lienzo,.sin3d .sombra{display:none}
-.sin3d .respaldo{display:block;position:absolute;left:50%;bottom:0;translate:-50% 0;height:74svh;width:auto}
+/* Foto fija del mismo pilón: se ve al instante y se cambia por el 3D cuando termina de bajar */
+.primera{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .3s ease}
+.listo .primera{opacity:0}
+#lienzo{visibility:hidden}.listo #lienzo{visibility:visible}
 
 /* Arma tu mofongo */
 .arma{position:relative;background:var(--maiz);padding:clamp(80px,12vh,130px) var(--borde)}
@@ -125,10 +133,10 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
 <section class="historia" id="historia" aria-label="El mofongo de Majao">
   <div class="escenario" id="escenario">
     <div class="letras" id="letras" aria-hidden="true">MAJAO</div>
-    <img class="respaldo" src="camarones.webp" alt="Pilón de mofongo con camarones">
     <div class="sombra" id="sombra"></div>
+    <img class="primera" id="primera" src="primera.webp" alt="" width="900" height="900" fetchpriority="high">
     <canvas id="lienzo" role="img" aria-label="Pilón de mofongo con camarones en 3D. Arrástralo para girarlo."></canvas>
-    <img id="quieta" src="escena.jpg" alt="" loading="lazy">
+    <img id="quieta" alt="">
     <video id="salsa" muted playsinline preload="none" aria-label="Mojo de ajo cayendo sobre el mofongo"></video>
     <div class="velo" id="velo"></div>
 
@@ -137,6 +145,19 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
     <div class="txt cap izq"><h2>Y el mojo, en la mesa.</h2><p>Mantequilla, ajo y limón. Te lo servimos delante de ti.</p></div>
   </div>
 </section>
+<script>
+{ // Coloca la foto fija donde va a salir el 3D (mismas cuentas que "tomas") y pide el modelo cuando la página ya abrió
+  const g = i => document.getElementById(i), foto = g("primera"), base = matchMedia("(max-width:759px)").matches;
+  window.colocar = () => { const W = g("escenario").clientWidth, H = g("escenario").clientHeight; let x = .5, y = .58, h = .7;
+    if (W < 760){ const arriba = .13 * H + .212 * W - 8, abajo = document.querySelector(".portada").offsetTop - 8; h = Math.min((abajo - arriba) / 1.1 / H, .5, W * .96 / (.8 * H)); y = abajo / H - .59 * h - .003; }
+    const l = h * H * (W < 760 ? 1.18 : 1.2); foto.style.width = foto.style.height = l + "px"; foto.style.transform = `translate(${x * W - l / 2}px,${y * H - l / 2}px)`; 
+    const sw = h * H * .8, s = g("sombra"); s.style.transformOrigin = "0 0"; s.style.transform = `translate(${x * W - sw / 2}px,${(y + h * .46) * H}px) scale(${sw / 100},${sw / 130})`; };
+  colocar(); document.fonts && document.fonts.ready.then(colocar);
+  const baja = (u, tipo) => fetch(u).then(r => { if (!r.ok) throw 0; return r[tipo](); });
+  window.piezas = new Promise(r => { if (document.readyState === "complete") r(); else addEventListener("load", r); }).then(() => Promise.all([baja("pilon-ligero.glb", "arrayBuffer"), baja(base ? "frente-m.webp" : "frente.webp", "blob")]));
+  piezas.catch(() => {});
+}
+</script>
 
 <section class="arma" id="arma">
   <form class="cuadro" id="form">
@@ -171,7 +192,6 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
   <form method="dialog"><button class="btn">Seguir viendo</button></form>
 </dialog>
 
-<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 <script>
 {
   // ---------- Arma tu mofongo (funciona aunque el 3D no cargue) ----------
@@ -182,7 +202,9 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
   const pesos = n => "RD$" + n.toLocaleString("en-US");
   const pinta = (id, tipo, lista, mas) => $(id).innerHTML = lista.map(([v, n, p], i) => `<label class="op"><input type="${tipo}" name="${id}" value="${v}"${tipo === "radio" && !i ? " checked" : ""}><span>${n}<small>${p ? (mas ? "+" : "") + pesos(p) : ""}</small></span></label>`).join("");
   pinta("o-base", "radio", BASE, 1); pinta("o-arriba", "radio", ARRIBA, 0); pinta("o-lado", "checkbox", LADO, 1);
-  $("fotos").innerHTML = ARRIBA.map(([v, n]) => `<img id="f-${v}" src="${v}.webp" alt="Mofongo en pilón con ${n.toLowerCase()}" width="1000" height="1000" loading="lazy">`).join("");
+  $("fotos").innerHTML = ARRIBA.map(([v, n]) => `<img id="f-${v}" data-src="${v}.webp" alt="Mofongo en pilón con ${n.toLowerCase()}" width="1000" height="1000">`).join("");
+  // Las fotos de esta parte se piden al acercarse, no al abrir
+  new IntersectionObserver((v, o) => { if (v.some(x => x.isIntersecting)){ o.disconnect(); document.querySelectorAll("#fotos img").forEach(i => i.src = i.dataset.src); } }, { rootMargin: "700px" }).observe($("arma"));
   let cant = 1;
   const de = (l, v) => l.find(x => x[0] === v);
   function cuenta(){
@@ -204,6 +226,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "./GLTFLoader.js";
+import { MeshoptDecoder } from "./meshopt_decoder.module.js";
 import { RoomEnvironment } from "./RoomEnvironment.js";
 {
   const $ = i => document.getElementById(i), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -214,7 +237,7 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
 
   // ---------- 3D ----------
   const LUZ = { amb: .8, sol: 2.35, filo: 1.4 };
-  let R = null, cam, esc3, pivote, nitidez = 1, lentos = 0, vistos = 0;
+  let nace = 0, R = null, cam, esc3, pivote, nitidez = 1, lentos = 0, vistos = 0;
   const FOV = 26, D = 5, ALTO = 2 * D * Math.tan(FOV * Math.PI / 360);
   try {
     R = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -230,7 +253,7 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
     // La foto original se proyecta sobre el modelo (cámara calculada en fuente/alinear.py). Como el pilón es redondo,
     // la misma foto se repite girada cada 72° y cubre los lados y la parte de atrás. Un mapa de profundidad evita que
     // los camarones se pinten sobre lo que tienen detrás.
-    const foto = new THREE.TextureLoader().load("frente.webp"); foto.colorSpace = THREE.SRGBColorSpace; foto.anisotropy = R.capabilities.getMaxAnisotropy();
+    const foto = new THREE.Texture(); foto.colorSpace = THREE.SRGBColorSpace; foto.anisotropy = R.capabilities.getMaxAnisotropy();
     const CAMARA = `
         const float YAW=-.023, PIT=.3696, DIS=5.4088, F=4.0624;
         vec3 ejeZ(){ return vec3(sin(YAW)*cos(PIT), sin(PIT), -cos(YAW)*cos(PIT)); }
@@ -275,9 +298,18 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
         { float l=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec2 dl=vec2(dFdx(l),dFdy(l))*mix(.007,.006,comida);
           vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float de=dot(sx,r1)*faceDirection;
           normal=normalize(abs(de)*normal-sign(de)*(dl.x*r1+dl.y*r2)); }`); }; };
-    new GLTFLoader().load("pilon.glb", g => { silla = g.scene; silla.traverse(o => { if (o.isMesh){ o.material.metalness = 0; o.material.metalnessMap = null; const an = R.capabilities.getMaxAnisotropy(); if (o.material.map) o.material.map.anisotropy = an; o.castShadow = o.receiveShadow = true; medirFondo(o); proyectar(o.material); } }); pivote.add(silla); },
-      undefined, () => document.body.classList.add("sin3d"));
-  } catch (e) { R = null; document.body.classList.add("sin3d"); }
+    // El modelo viene comprimido: se pasa a números normales porque la proyección de la foto usa las medidas originales
+    const suelta = o => { const g = o.geometry; for (const n in g.attributes){ const a = g.attributes[n], k = a.itemSize, f = new Float32Array(a.count * k);
+        for (let i = 0; i < a.count; i++) for (let j = 0; j < k; j++) f[i * k + j] = a.getComponent(i, j); g.setAttribute(n, new THREE.BufferAttribute(f, k)); }
+      o.updateMatrix(); g.applyMatrix4(o.matrix); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); g.computeBoundingSphere(); };
+    piezas.then(async ([glb, blob]) => {
+      const dibujo = new Image(); dibujo.src = URL.createObjectURL(blob); await dibujo.decode(); foto.image = dibujo; foto.needsUpdate = true;
+      const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(glb, "");
+      g.scene.traverse(o => { if (o.isMesh){ suelta(o); o.material.metalness = 0; if (o.material.map) o.material.map.anisotropy = R.capabilities.getMaxAnisotropy(); o.castShadow = o.receiveShadow = true; medirFondo(o); proyectar(o.material); } });
+      pivote.add(g.scene); R.initTexture(foto); await R.compileAsync(esc3, cam); silla = g.scene; nace = performance.now();
+      setTimeout(traer, 1200);
+    }).catch(() => { R = null; document.body.classList.add("sin3d"); traer(); });
+  } catch (e) { R = null; document.body.classList.add("sin3d"); addEventListener("load", () => traer()); }
 
   // Girar con el dedo o el ratón, con inercia
   let gx = 0, vel = 0, asido = null;
@@ -309,18 +341,17 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
   function medir(){
     W = esc.clientWidth; H = esc.clientHeight; movil = W < 760; video.style.objectPosition = $("quieta").style.objectPosition = ox() * 100 + "% 50%"; tomas();
     if (R){ R.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2) * nitidez); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
-    leer();
+    colocar(); leer();
   }
   function leer(){ prog = lim(-hist.getBoundingClientRect().top / (hist.offsetHeight - H));
     const k = prog < .16 ? 0 : prog < .55 ? 1 : 2; if (k !== parada){ parada = k; desde = vis; reloj = performance.now(); } }
   addEventListener("scroll", leer, { passive: true }); addEventListener("resize", medir);
 
-  // El video se baja entero para poder moverlo cuadro a cuadro con el scroll
+  // El video se baja después del 3D, o antes si la persona ya va bajando
   let pedido = false;
-  function traer(){ if (pedido) return; pedido = true;
-    const src = video.canPlayType("mp4") ? "salsa.mp4" : "salsa.webm";
+  function traer(){ if (pedido) return; pedido = true; $("quieta").src = "escena.jpg";
+    const src = video.canPlayType("mp4") ? "salsa-corta.mp4" : "salsa-corta.webm";
     fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { video.src = URL.createObjectURL(b); video.addEventListener("loadeddata", () => videoListo = true, { once: true }); video.load(); }).catch(() => {}); }
-  addEventListener("load", () => setTimeout(traer, 1500));
 
   const cA = new THREE.Color(0xf0b52e), cB = new THREE.Color(0x3a170c), cC = new THREE.Color(0x0b0604), c = new THREE.Color();
   let antes = performance.now();
@@ -338,7 +369,7 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
     letras.style.transform = `translateY(${-paso(vis, 0, .32) * 60}svh) scale(${1 + paso(vis, 0, .32) * .25})`; letras.style.opacity = 1 - paso(vis, .14, .32);
     const fv = paso(vis, .72, .86); $("quieta").style.opacity = fv;
     video.style.opacity = videoListo ? fv : 0; velo.style.opacity = fv; lienzo.style.opacity = 1 - paso(fv, .5, 1); lienzo.style.pointerEvents = vis < .6 ? "auto" : "none";
-    if (videoListo){ const fin = video.duration * .62;
+    if (videoListo){ const fin = video.duration - .06;
       if (parada === 2 && fv > .3){ if (video.paused && video.currentTime < fin - .05){ video.playbackRate = fin / MOJO; video.play().catch(() => {}); } if (video.currentTime >= fin && !video.paused) video.pause(); }
       else if (!video.paused || video.currentTime > .01 && fv === 0){ video.pause(); video.currentTime = 0; } }
     txts.forEach((e, k) => e.classList.toggle("on", k === parada && Math.abs(vis - PARADAS[k]) < .2));
@@ -346,12 +377,12 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
     // Pilón
     if (asido === null){ gx += vel; vel *= .94; gx *= parada ? .9 : .995; }
     if (R && silla && fv < 1){
-      const flota = quieto ? 0 : Math.sin(ahora / 1100) * .006 * (1 - paso(vis, .52, .74));
+      const flota = quieto ? 0 : Math.sin((ahora - nace) / 1100) * .006 * (1 - paso(vis, .52, .74));
       pivote.scale.setScalar(h * ALTO); pivote.position.set((x - .5) * ALTO * cam.aspect, (.5 - y + flota) * ALTO, 0);
       pivote.rotation.set(mez(a.inc, b.inc, t), 0, 0);
-      silla.rotation.y = Math.PI + mez(a.g, b.g, t) + gx + (quieto ? 0 : Math.sin(ahora / 2600) * .22 * (1 - paso(vis, .02, .2)));
+      silla.rotation.y = Math.PI + mez(a.g, b.g, t) + gx + (quieto ? 0 : Math.sin((ahora - nace) / 2600) * .22 * (1 - paso(vis, .02, .2)));
       R.toneMappingExposure = mez(1, .66, paso(vis, .54, .74));
-      R.render(esc3, cam);
+      R.render(esc3, cam); if (!esc.classList.contains("listo")) esc.classList.add("listo");
       // Si el teléfono va lento, baja un poco la nitidez hasta que vaya fluido
       vistos++; if (dt > .044) lentos++;
       if (vistos >= 45){ if (lentos > 30 && nitidez > .75){ nitidez *= .82; medir(); } vistos = lentos = 0; }
