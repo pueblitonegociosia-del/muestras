@@ -69,19 +69,19 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px}
 .plato p{font-weight:700;min-height:3em;max-width:34ch;margin:8px auto 0}
 .arma h2{font-size:clamp(44px,5.4vw,84px)}
 .arma fieldset{border:0;margin-top:30px}
-.arma legend{font-weight:800;font-size:19px;margin-bottom:12px}
+.arma legend{font-weight:800;font-size:21px;margin-bottom:12px}
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .op{position:relative;display:block}
 .op input{position:absolute;opacity:0;inset:0}
-.op span{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:56px;padding:8px 16px;border:2px solid rgba(43,18,10,.28);border-radius:14px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.op span small{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.op span:hover{border-color:var(--caoba)}
+.op span{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:56px;padding:8px 16px;border:2px solid rgba(43,18,10,.55);border-radius:14px;background:#fffaf0;color:var(--caoba);font-size:18px;font-weight:800;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.op span small{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.op span:hover{border-color:var(--caoba);background:#fff}
 .op input:checked+span{background:var(--caoba);border-color:var(--caoba);color:var(--crema)}
 .op input:focus-visible+span{outline:3px solid var(--verde);outline-offset:3px}
 .pie-arma{margin-top:34px;border-top:3px solid var(--caoba);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .total{font:400 clamp(40px,4vw,60px)/1 var(--gorda);font-variant-numeric:tabular-nums}
 .cant{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}
-.cant button{width:46px;height:46px;border-radius:12px;border:2px solid var(--caoba);background:none;color:inherit;font:800 24px/1 Figtree,sans-serif;cursor:pointer}
+.cant button{width:46px;height:46px;border-radius:12px;border:2px solid var(--caoba);background:#fffaf0;color:inherit;font:800 24px/1 Figtree,sans-serif;cursor:pointer}
 .cant button:hover{background:var(--caoba);color:var(--crema)}
 .cant output{min-width:34px;text-align:center}
 
@@ -214,31 +214,69 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
   const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), paso = (x, a, b) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mez = (a, b, t) => a + (b - a) * t;
 
   // ---------- 3D ----------
-  let R = null, cam, esc3, pivote;
+  const LUZ = { amb: .8, sol: 2.35, filo: 1.4 };
+  let R = null, cam, esc3, pivote, nitidez = 1, lentos = 0, vistos = 0;
   const FOV = 26, D = 5, ALTO = 2 * D * Math.tan(FOV * Math.PI / 360);
   try {
     R = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: "high-performance" });
-    R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.12;
+    R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     esc3 = new THREE.Scene(); cam = new THREE.PerspectiveCamera(FOV, 1, .1, 30); cam.position.z = D;
-    esc3.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; esc3.environmentIntensity = .62;
-    const sol = new THREE.DirectionalLight(0xffe6c4, 1.7); sol.position.set(3, 4, 4); esc3.add(sol);
-    const filo = new THREE.DirectionalLight(0xffb060, 1.6); filo.position.set(-4, 2, -3); esc3.add(filo);
+    esc3.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; esc3.environmentIntensity = LUZ.amb;
+    // La luz viene de arriba a la izquierda, igual que en la foto
+    const sol = new THREE.DirectionalLight(0xfff0dc, LUZ.sol); sol.position.set(-2.6, 4.6, 3.6); sol.castShadow = true;
+    const ms = innerWidth < 760 ? 1024 : 2048; sol.shadow.mapSize.set(ms, ms); sol.shadow.camera.near = 1; sol.shadow.camera.far = 14; sol.shadow.bias = -.0006; sol.shadow.normalBias = .012; sol.shadow.radius = 5; sol.shadow.intensity = .75;
+    ["left", "bottom"].forEach(k => sol.shadow.camera[k] = -2.4); ["right", "top"].forEach(k => sol.shadow.camera[k] = 2.4); esc3.add(sol);
+    const filo = new THREE.DirectionalLight(0xffb060, LUZ.filo); filo.position.set(4, 2, -3); esc3.add(filo);
     pivote = new THREE.Group(); esc3.add(pivote);
-    // La foto original se proyecta sobre el modelo (cámara calculada en fuente/alinear.py): por delante se ve igual que la foto
-    const foto = new THREE.TextureLoader().load("camarones.webp"); foto.colorSpace = THREE.SRGBColorSpace; foto.anisotropy = 8;
-    const proyectar = m => { m.onBeforeCompile = sh => { sh.uniforms.uFoto = { value: foto };
+    // La foto original se proyecta sobre el modelo (cámara calculada en fuente/alinear.py). Como el pilón es redondo,
+    // la misma foto se repite girada cada 72° y cubre los lados y la parte de atrás. Un mapa de profundidad evita que
+    // los camarones se pinten sobre lo que tienen detrás.
+    const foto = new THREE.TextureLoader().load("frente.webp"); foto.colorSpace = THREE.SRGBColorSpace; foto.anisotropy = R.capabilities.getMaxAnisotropy();
+    const CAMARA = `
+        const float YAW=-.023, PIT=.3696, DIS=5.4088, F=4.0624;
+        vec3 ejeZ(){ return vec3(sin(YAW)*cos(PIT), sin(PIT), -cos(YAW)*cos(PIT)); }
+        vec3 aFoto(vec3 P){ vec3 Z=ejeZ(), r=normalize(cross(vec3(0.,1.,0.),Z)), u=cross(Z,r), Q=P-Z*DIS; float d=-dot(Q,Z); return vec3(F*dot(Q,r)/d, F*dot(Q,u)/d, d); }`;
+    const fondo = new THREE.WebGLRenderTarget(1024, 1024, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    const medirFondo = malla => { const m = new THREE.Mesh(malla.geometry, new THREE.ShaderMaterial({
+        vertexShader: `varying float vD; ${CAMARA} void main(){ vec3 q=aFoto(position); vD=q.z-DIS; gl_Position=vec4(q.xy*2., (q.z-DIS), 1.); }`,
+        fragmentShader: `varying float vD; void main(){ gl_FragColor=vec4(vD,0.,0.,1.); }`, side: THREE.DoubleSide })); m.frustumCulled = false;
+      const s = new THREE.Scene(); s.add(m); const col = R.getClearColor(new THREE.Color()), al = R.getClearAlpha(); R.setClearColor(0xffffff, 1); R.setRenderTarget(fondo); R.clear(); R.render(s, cam); R.setRenderTarget(null); R.setClearColor(col, al); };
+    const proyectar = m => { m.onBeforeCompile = sh => { sh.uniforms.uFoto = { value: foto }; sh.uniforms.uFondo = { value: fondo.texture };
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP; varying vec3 vNo;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position; vNo = normal;");
       sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-        uniform sampler2D uFoto; varying vec3 vP; varying vec3 vNo;
-        vec4 deFoto(vec3 P, vec3 No){ const float yaw=-.023, pit=.3696, d=5.4088, f=4.0624;
-          vec3 Z=vec3(sin(yaw)*cos(pit),sin(pit),-cos(yaw)*cos(pit)), r=normalize(cross(vec3(0.,1.,0.),Z)), u=cross(Z,r), Q=P-Z*d; float dep=-dot(Q,Z);
-          vec2 t=vec2(f*dot(Q,r)/dep+.4991, 1.-(.4963-f*dot(Q,u)/dep)); vec4 c=texture2D(uFoto,t);
-          return vec4(c.rgb, smoothstep(.12,.5,dot(No,Z))*smoothstep(.9,1.,c.a)); }`)
+        uniform sampler2D uFoto, uFondo; varying vec3 vP; varying vec3 vNo; float comida; ${CAMARA}
+        vec4 deFoto(vec3 P, vec3 No, float g){ float s=sin(g), c=cos(g); mat3 M=mat3(c,0.,-s, 0.,1.,0., s,0.,c); P=M*P; No=M*No;
+          vec3 q=aFoto(P); float ve=1.-smoothstep(.012,.03, q.z-DIS-texture2D(uFondo,q.xy+.5).r);
+          return vec4(texture2D(uFoto,q.xy+vec2(.4991,.5037)).rgb, ve*max(dot(No,ejeZ()),0.)); }`)
         .replace("#include <map_fragment>", `#include <map_fragment>
-        { vec3 No=normalize(vNo); vec4 a=deFoto(vP,No), b=deFoto(vec3(-vP.x,vP.y,-vP.z),vec3(-No.x,No.y,-No.z));
-          float g=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec3 base=max(mix(vec3(g),diffuseColor.rgb,1.15)*vec3(1.12,1.,.8),0.);
-          diffuseColor.rgb=mix(mix(base,b.rgb,b.a),a.rgb,a.a); }`); }; };
-    new GLTFLoader().load("pilon.glb", g => { silla = g.scene; silla.traverse(o => { if (o.isMesh){ o.material.metalness = 0; o.material.metalnessMap = null; const an = R.capabilities.getMaxAnisotropy(); if (o.material.map) o.material.map.anisotropy = an; proyectar(o.material); } }); pivote.add(silla); },
+        { vec3 No=normalize(vNo); float ra=length(vP.xz), dy=(vP.y-.11)/.229; comida=smoothstep(.1,.125,vP.y)*(1.-smoothstep(.295,.31,ra));
+          float encima=smoothstep(1.08,1.22,ra*ra/.0801+dy*dy)*smoothstep(.17,.2,vP.y);
+          float g=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec3 base=max(mix(vec3(g),diffuseColor.rgb,1.12)*vec3(1.5,1.38,1.2),0.);
+          // Masa que la foto no ve (detrás de los camarones): se toma del frente limpio del mofongo, en espejo para que no haya costura
+          float ac=atan(vP.x,-vP.z), ca=(abs(mod(ac/1.1+.3,2.)-1.)-.5)*1.1, cy=.135+abs(mod((vP.y-.135)/.095,2.)-1.)*.095;
+          float cr=.283*sqrt(max(1.-pow((cy-.11)/.229,2.),0.)); vec3 masa=texture2D(uFoto,aFoto(vec3(sin(ca)*cr,cy,-cos(ca)*cr)).xy+vec2(.4991,.5037)).rgb;
+          base=mix(base, masa, comida*(1.-encima));
+          vec4 a=deFoto(vP,No,0.); float w=smoothstep(.12,.5,a.a); vec3 col=a.rgb*w; float pr=1.-w, su=.02; vec3 ot=base*su;
+          for(int k=1;k<5;k++){ vec4 b=deFoto(vP,No,float(k)*1.2566); float p=pow(b.a,5.)*(1.-encima); ot+=b.rgb*p; su+=p; }
+          vec3 res=col+ot/su*pr;
+          // Camarones de atrás: la foto girada media vuelta, sin tocar las hojas verdes
+          vec4 m=deFoto(vP,No,3.14159); float verdeB=smoothstep(1.,1.25,base.g/max(base.r,.001)), verdeM=smoothstep(1.,1.2,m.g/max(m.r,.001));
+          float lado=smoothstep(.12,.5,dot(vec3(-No.x,No.y,-No.z),ejeZ()));
+          vec3 rosa=dot(base,vec3(.3,.6,.1))*vec3(1.6,.93,.66);
+          vec3 tope=mix(mix(rosa,base,verdeB), m.rgb, lado*(1.-verdeB)*(1.-verdeM)); res=mix(res,col+tope*pr,encima);
+          // Borde de madera: nada de amarillo colado
+          float borde=(1.-comida)*smoothstep(.07,.09,vP.y)*(1.-smoothstep(.14,.16,vP.y)), lu=dot(res,vec3(.3,.6,.1));
+          // (madera tomada de la panza del pilón en la foto; el ángulo va y viene para que no haya costura)
+          float an=atan(vP.x,-vP.z), vv=abs(mod(an/1.2566+.5,2.)-1.)-.5; vv*=1.2;
+          vec3 Pm=vec3(sin(vv)*.35, -.03-(.36-ra)*1.6, -cos(vv)*.35); vec3 made=texture2D(uFoto,aFoto(Pm).xy+vec2(.4991,.5037)).rgb;
+          res=mix(res, made*.85, borde*max(smoothstep(.05,.1,lu), smoothstep(.45,.8,No.y)));
+          diffuseColor.rgb=res; }`)
+        .replace("#include <roughnessmap_fragment>", `float roughnessFactor = mix(.5, .4, comida);`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+        { float l=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec2 dl=vec2(dFdx(l),dFdy(l))*mix(.007,.006,comida);
+          vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float de=dot(sx,r1)*faceDirection;
+          normal=normalize(abs(de)*normal-sign(de)*(dl.x*r1+dl.y*r2)); }`); }; };
+    new GLTFLoader().load("pilon.glb", g => { silla = g.scene; silla.traverse(o => { if (o.isMesh){ o.material.metalness = 0; o.material.metalnessMap = null; const an = R.capabilities.getMaxAnisotropy(); if (o.material.map) o.material.map.anisotropy = an; o.castShadow = o.receiveShadow = true; medirFondo(o); proyectar(o.material); } }); pivote.add(silla); },
       undefined, () => document.body.classList.add("sin3d"));
   } catch (e) { R = null; document.body.classList.add("sin3d"); }
 
@@ -270,7 +308,7 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
   const RANGOS = [[-1, .09], [.17, .31], [.345, .48], [.515, .63], [.76, 2]];
   function medir(){
     W = esc.clientWidth; H = esc.clientHeight; movil = W < 760; video.style.objectPosition = $("quieta").style.objectPosition = ox() * 100 + "% 50%"; tomas();
-    if (R){ R.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+    if (R){ R.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2) * nitidez); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
     leer();
   }
   function leer(){ prog = lim(-hist.getBoundingClientRect().top / (hist.offsetHeight - H)); }
@@ -309,8 +347,11 @@ import { RoomEnvironment } from "./RoomEnvironment.js";
       pivote.scale.setScalar(h * ALTO); pivote.position.set((x - .5) * ALTO * cam.aspect, (.5 - y + flota) * ALTO, 0);
       pivote.rotation.set(mez(a.inc, b.inc, t), 0, 0);
       silla.rotation.y = Math.PI + mez(a.g, b.g, t) + gx + (quieto ? 0 : Math.sin(ahora / 2600) * .22 * (1 - paso(vis, .02, .12)));
-      R.toneMappingExposure = mez(1.12, .72, paso(vis, .58, .68));
+      R.toneMappingExposure = mez(1, .66, paso(vis, .58, .68));
       R.render(esc3, cam);
+      // Si el teléfono va lento, baja un poco la nitidez hasta que vaya fluido
+      vistos++; if (dt > .044) lentos++;
+      if (vistos >= 45){ if (lentos > 30 && nitidez > .75){ nitidez *= .82; medir(); } vistos = lentos = 0; }
       const sw = h * H * .8; sombra.style.transform = `translate(${x * W - sw / 2}px,${(y + h * .46) * H}px) scale(${sw / 100},${sw / 130})`; sombra.style.transformOrigin = "0 0"; sombra.style.opacity = 1 - paso(vis, .1, .18);
     }
   }
